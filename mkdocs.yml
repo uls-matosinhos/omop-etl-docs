@@ -1,0 +1,40 @@
+site_name: ULSM OMOP CDM — ETL documentation
+site_description: How the ULSM (Unidade Local de Saúde de Matosinhos) OMOP CDM is built
+theme:
+  name: material
+  features: [navigation.sections, navigation.top, search.highlight, content.code.copy]
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/brightness-7, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/brightness-4, name: Light mode}
+markdown_extensions: [tables, admonition, toc]
+nav:
+  - Overview: index.md
+  - Source systems: sources.md
+  - CDM tables:
+      - cdm/index.md
+      - PERSON: cdm/person.md
+      - OBSERVATION_PERIOD: cdm/observation_period.md
+      - DEATH: cdm/death.md
+      - VISIT_OCCURRENCE: cdm/visit_occurrence.md
+      - VISIT_DETAIL: cdm/visit_detail.md
+      - CONDITION_OCCURRENCE: cdm/condition_occurrence.md
+      - PROCEDURE_OCCURRENCE: cdm/procedure_occurrence.md
+      - DRUG_EXPOSURE: cdm/drug_exposure.md
+      - MEASUREMENT: cdm/measurement.md
+      - OBSERVATION: cdm/observation.md
+      - NOTE: cdm/note.md
+      - EPISODE: cdm/episode.md
+      - EPISODE_EVENT: cdm/episode_event.md
+      - COST: cdm/cost.md
+      - CARE_SITE: cdm/care_site.md
+      - CONDITION_ERA: cdm/condition_era.md
+      - DRUG_ERA: cdm/drug_era.md
+  - Derived tables and cleaning: cleaning.md
+  - Vocabularies: vocabularies.md
+  - Local vocabulary jobs: vocabulary-jobs.md
+  - Known limitations: limitations.md
+  - Releases: releases.md
