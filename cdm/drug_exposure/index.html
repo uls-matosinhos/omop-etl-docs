@@ -1,0 +1,2328 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How the ULSM (Unidade Local de Saúde de Matosinhos) OMOP CDM is built">
+      
+      
+      
+      
+        <link rel="prev" href="../procedure_occurrence/">
+      
+      
+        <link rel="next" href="../measurement/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>DRUG_EXPOSURE - ULSM OMOP CDM — ETL documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#drug_exposure" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="ULSM OMOP CDM — ETL documentation" class="md-header__button md-logo" aria-label="ULSM OMOP CDM — ETL documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ULSM OMOP CDM — ETL documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DRUG_EXPOSURE
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="ULSM OMOP CDM — ETL documentation" class="md-nav__button md-logo" aria-label="ULSM OMOP CDM — ETL documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ULSM OMOP CDM — ETL documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CDM tables
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CDM tables
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CDM tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../person/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PERSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../observation_period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OBSERVATION_PERIOD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../death/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DEATH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visit_occurrence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VISIT_OCCURRENCE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visit_detail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VISIT_DETAIL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../condition_occurrence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CONDITION_OCCURRENCE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../procedure_occurrence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PROCEDURE_OCCURRENCE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DRUG_EXPOSURE
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DRUG_EXPOSURE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sgd_med_items_receita_to_drug_exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sgd_med_items_receita_to_drug_exposure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sinus_med_items_receita_to_drug_exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sinus_med_items_receita_to_drug_exposure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sgicm_ph_prescricoes_to_drug_exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sgicm_ph_prescricoes_to_drug_exposure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sgicm_ph_prescricoes_amb_to_drug_exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sgicm_ph_prescricoes_amb_to_drug_exposure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="sgicm_ph_prescricoes_amb_to_drug_exposure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#transformation-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transformation Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-target-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source -&gt; Target Mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id-generation-synthetic-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID Generation (Synthetic Keys)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inclusion-criteria-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inclusion Criteria &amp; Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sgicm_ph_cito_preparacao_to_drug_exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sgicm_ph_cito_preparacao_to_drug_exposure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="sgicm_ph_cito_preparacao_to_drug_exposure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#transformation-logic_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transformation Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-target-mapping_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source -&gt; Target Mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id-generation-synthetic-keys_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID Generation (Synthetic Keys)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inclusion-criteria-assumptions_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inclusion Criteria &amp; Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cleaning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cleaning
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../measurement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MEASUREMENT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../observation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OBSERVATION
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../note/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NOTE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../episode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EPISODE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../episode_event/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EPISODE_EVENT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../care_site/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CARE_SITE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../condition_era/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CONDITION_ERA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drug_era/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DRUG_ERA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cleaning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Derived tables and cleaning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vocabularies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vocabularies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vocabulary-jobs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local vocabulary jobs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sgd_med_items_receita_to_drug_exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sgd_med_items_receita_to_drug_exposure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sinus_med_items_receita_to_drug_exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sinus_med_items_receita_to_drug_exposure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sgicm_ph_prescricoes_to_drug_exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sgicm_ph_prescricoes_to_drug_exposure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sgicm_ph_prescricoes_amb_to_drug_exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sgicm_ph_prescricoes_amb_to_drug_exposure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="sgicm_ph_prescricoes_amb_to_drug_exposure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#transformation-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transformation Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-target-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source -&gt; Target Mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id-generation-synthetic-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID Generation (Synthetic Keys)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inclusion-criteria-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inclusion Criteria &amp; Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sgicm_ph_cito_preparacao_to_drug_exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sgicm_ph_cito_preparacao_to_drug_exposure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="sgicm_ph_cito_preparacao_to_drug_exposure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#transformation-logic_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transformation Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-target-mapping_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source -&gt; Target Mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id-generation-synthetic-keys_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID Generation (Synthetic Keys)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inclusion-criteria-assumptions_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inclusion Criteria &amp; Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cleaning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cleaning
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="drug_exposure">DRUG_EXPOSURE</h1>
+<h2 id="sgd_med_items_receita_to_drug_exposure"><code>sgd_med_items_receita_to_drug_exposure</code></h2>
+<p><strong>Reads:</strong> <code>sgd.med_receitas</code>, <code>sgd.med_items_receita</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>aux.medicamento</code></p>
+<p><strong>Column mapping</strong></p>
+<table>
+<thead>
+<tr>
+<th>CDM column</th>
+<th>Source</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>drug_exposure_id</code></td>
+<td><code>sgd.med_receitas.cod_receita</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_id</code></td>
+<td><code>sgd.med_items_receita.medicamento</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_id</code></td>
+<td><code>sgd.med_receitas.cod_modulo</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>person_id</code></td>
+<td><code>sgd.ide_hospitalar.num_ident_regional</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_start_date</code></td>
+<td><code>sgd.med_receitas.dta_prescricao</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_end_date</code></td>
+<td><code>sgd.med_receitas.dta_prescricao</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_type_concept_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td><code>sgd.med_items_receita.linha_renovavel</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td><code>aux.medicamento.quant_tot</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td><code>sgd.med_items_receita.qt</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td><code>sgd.med_receitas.num_copias</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sig</code></td>
+<td><code>sgd.med_items_receita.posologia</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>sgd.med_receitas.num_episodio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>sgd.med_receitas.cod_modulo</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_start_datetime</code></td>
+<td><code>sgd.med_receitas.dta_prescricao</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_end_datetime</code></td>
+<td><code>sgd.med_receitas.dta_prescricao</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_source_value</code></td>
+<td><code>aux.medicamento.atc</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_source_value</code></td>
+<td><code>aux.medicamento.med_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>drug_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>drug_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>route_source_value</code></td>
+<td><code>aux.medicamento.vias_admin_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>route_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>route_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sinus_med_items_receita_to_drug_exposure"><code>sinus_med_items_receita_to_drug_exposure</code></h2>
+<p><strong>Reads:</strong> <code>sinus.med_receitas</code>, <code>sinus.med_items_receita</code>, <code>sinus.car_cartao_ut</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>aux.medicamento</code></p>
+<p><strong>Column mapping</strong></p>
+<table>
+<thead>
+<tr>
+<th>CDM column</th>
+<th>Source</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>drug_exposure_id</code></td>
+<td><code>sinus.med_receitas.cod_receita</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_id</code></td>
+<td><code>sinus.med_items_receita.medicamento</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>person_id</code></td>
+<td><code>sinus.car_cartao_ut.nir</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_start_date</code></td>
+<td><code>sinus.med_receitas.dta_prescricao</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_end_date</code></td>
+<td><code>sinus.med_receitas.dta_prescricao</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_type_concept_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td><code>sinus.med_items_receita.linha_renovavel</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td><code>aux.medicamento.quant_tot</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td><code>sinus.med_items_receita.qt</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td><code>sinus.med_receitas.num_copias</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sig</code></td>
+<td><code>sinus.med_items_receita.posologia</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>sinus.med_receitas.num_episodio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_start_datetime</code></td>
+<td><code>sinus.med_receitas.dta_prescricao</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_end_datetime</code></td>
+<td><code>sinus.med_receitas.dta_prescricao</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_source_value</code></td>
+<td><code>aux.medicamento.atc</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_source_value</code></td>
+<td><code>aux.medicamento.med_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>drug_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>drug_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>route_source_value</code></td>
+<td><code>aux.medicamento.vias_admin_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>route_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>route_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sgicm_ph_prescricoes_to_drug_exposure"><code>sgicm_ph_prescricoes_to_drug_exposure</code></h2>
+<p><strong>Reads:</strong> <code>sgicm.ph_prescricoes</code>, <code>sgicm.ph_med_pres</code>, <code>sgicm.ph_medicamentos</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>aux.chnm</code></p>
+<p>Drug identification: ph_med_pres.chnm (priority 1, when non-null/non-zero and it
+resolves via aux.chnm with a non-null atc) identifies the drug directly, as before.
+A line whose chnm doesn't resolve this way now falls back (priority 2) to
+ph_med_pres.medicamento -&gt; sgicm.ph_medicamentos.medicamento, keyed the same way
+sgicm_ph_cito_preparacao_to_drug_exposure identifies cytotoxic drugs (medicamento +
+optional codigo_atc), instead of being dropped.</p>
+<p>NOTE: lines whose medicamento starts with PROTOCOL_MEDICAMENTO_PREFIX ("0900") are now
+EXCLUDED here (regimen level -&gt; EPISODE, sgicm_ph_prescricoes_to_episode); the fallback below
+serves the other chnm-less codes. The exclusion is applied as a POST-filter over an already
+row_number()-ed CTE (<code>numbered</code> -&gt; <code>resolved</code>), not inside the join that computes
+drug_exposure_id -- doing the latter would number the POST-exclusion rowset and shift the id
+of every surviving line after a 0900 line in the same prescricao versus upstream/main. The
+rest of this note is the original #51 rationale.</p>
+<p>This fallback exists because ph_med_pres.medicamento carries two categories of code:
+individual drug SKUs (chnm-resolvable) and protocol/combination regimen codes prefixed
+<code>0900...</code> (e.g. "PULMAO AMIVANTAMAB + QT (CARBO+PEM) C1 &lt;80kg"), which bundle multiple
+drugs and have NO chnm value at all. Requiring chnm silently excluded every one of
+these -- real production volume, hundreds of administrations for several individual
+codes -- before they ever reached drug_source_value/STC. See issue #51.</p>
+<p>Both candidate paths are built as a UNION ALL, ranked by priority per ph_med_pres row
+(r.prescricao, r.linha), keeping only the top-ranked match per row -- mirrors the
+amb_candidates/amb_resolved pattern in sgicm_ph_prescricoes_amb.py. A row matching
+neither path produces no candidate in either branch and is excluded, same as before
+this fallback was added.</p>
+<p><strong>Column mapping</strong></p>
+<table>
+<thead>
+<tr>
+<th>CDM column</th>
+<th>Source</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>drug_exposure_id</code></td>
+<td><code>sgicm.ph_med_pres.prescricao</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_id</code></td>
+<td><code>sgicm.ph_med_pres.dt_inicio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_id</code></td>
+<td><code>sgicm.ph_prescricoes.t_episodio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>person_id</code></td>
+<td><code>visit_occurrence.person_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_start_date</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>drug_exposure_end_date</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>verbatim_end_date</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>drug_type_concept_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>sgicm.ph_prescricoes.episodio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>sgicm.ph_prescricoes.t_episodio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_start_datetime</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>drug_exposure_end_datetime</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>drug_source_value</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>drug_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>drug_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>drug_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>route_source_value</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>route_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>route_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sgicm_ph_prescricoes_amb_to_drug_exposure"><code>sgicm_ph_prescricoes_amb_to_drug_exposure</code></h2>
+<p><strong>Reads:</strong> <code>sgicm.ph_prescricoes_amb</code>, <code>sgicm.ph_med_pres</code>, <code>sgicm.ph_medicamentos</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>aux.chnm</code></p>
+<p>Maps ambulatory pharmacy prescription lines (sgicm.ph_prescricoes_amb + sgicm.ph_med_pres)
+to the OMOP Drug Exposure table. Each row in sgicm.ph_med_pres represents one drug line
+within an ambulatory prescription, covering oral targeted therapies (e.g. osimertinib,
+abemaciclib, abiraterona) dispensed via Farmácia Hospitalar Ambulatório.</p>
+<h3 id="transformation-logic">Transformation Logic</h3>
+<p>Drug identification: sgicm.ph_med_pres.chnm is empty for 100% of ambulatory lines in
+production (confirmed 2026-08-21 via diagnostic query, see DISCUSSION NOTES below), so
+drug identity is instead resolved via sgicm.ph_med_pres.medicamento -&gt; sgicm.ph_medicamentos
+(matched on medicamento, unique: confirmed 2026-08-24, 37256 rows / 37256 distinct
+medicamento in production) -&gt; sgicm.ph_medicamentos.chnm -&gt; aux.chnm.chnm_id. This bridge
+recovers ~97.7% of joined rows in production, vs. ~70% via ph_medicamentos.codigo_atc
+directly, so chnm (not codigo_atc) is the join key onward to aux.chnm and the existing
+ATC/route resolution via aux.chnm is unchanged. From aux.chnm, atc resolves to a standard
+OMOP concept via the Source-to-Concept Map; route of administration is similarly mapped.</p>
+<p>aux.chnm.chnm_id is NOT unique (confirmed 2026-08-24: 2673 rows / 2508 distinct chnm_id
+in production -- multiple medicamento codes, e.g. different pack sizes of the same drug,
+legitimately share one chnm; aux.chnm is built grouped by medicamento, not by chnm, see
+sgicm_ph_medicamentos_to_aux_chnm). aux_chnm_to_concept already accounts for this by
+grouping aux.chnm by chnm_id before building Concept rows; this job dedups the same way
+via a chnm_id-grouped CTE before joining, so the chnm join can't fan out into duplicate
+drug_exposure rows for a single prescription line. A first production run without this
+dedup (2026-08-24) inserted 1,276,733 rows against a 418,711-row source table and
+triggered the framework's row-count consistency warning; the ph_med_pres line-level
+fan-out (~3.4 med_pres lines per prescricao, see query 4) explains most but likely not
+all of that gap, with this chnm_id fan-out as a probable contributor.</p>
+<h3 id="source-target-mapping">Source -&gt; Target Mapping</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">CDM Field</th>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">drug_exposure_id</td>
+<td style="text-align: left;">sgicm.ph_med_pres.prescricao, row_number()</td>
+<td style="text-align: left;">Synthetic key: KS + id_modulo + prescricao x 100 + line</td>
+</tr>
+<tr>
+<td style="text-align: left;">person_id</td>
+<td style="text-align: left;">cdm.visit_occurrence.person_id</td>
+<td style="text-align: left;">Resolved via visit outer join -- still dropped by the framework's automatic NOT NULL guard on person_id if unmatched (see Inclusion Criteria)</td>
+</tr>
+<tr>
+<td style="text-align: left;">drug_exposure_start_date</td>
+<td style="text-align: left;">sgicm.ph_prescricoes_amb.data_presc</td>
+<td style="text-align: left;">Prescription date -- sourced from amb, not from the ph_med_pres line, per 2026-08-21 discussion with Tiago</td>
+</tr>
+<tr>
+<td style="text-align: left;">drug_exposure_end_date</td>
+<td style="text-align: left;">sgicm.ph_med_pres.dt_fim (falls back to amb.data_presc)</td>
+<td style="text-align: left;">Clamped: &gt;= start_date and &lt;= current date</td>
+</tr>
+<tr>
+<td style="text-align: left;">verbatim_end_date</td>
+<td style="text-align: left;">sgicm.ph_med_pres.dt_fim</td>
+<td style="text-align: left;">Raw end date before clamping</td>
+</tr>
+<tr>
+<td style="text-align: left;">quantity</td>
+<td style="text-align: left;">sgicm.ph_med_pres.qt_total</td>
+<td style="text-align: left;">Total units prescribed for the line</td>
+</tr>
+<tr>
+<td style="text-align: left;">drug_type_concept_id</td>
+<td style="text-align: left;">32838</td>
+<td style="text-align: left;">EHR administration record</td>
+</tr>
+<tr>
+<td style="text-align: left;">drug_source_value</td>
+<td style="text-align: left;">aux.chnm.atc, aux.chnm.chnm_id (falls back to sgicm.ph_medicamentos.codigo_atc, .medicamento)</td>
+<td style="text-align: left;">SgicmDrugSemanticKey(atc, chnm) when chnm resolves, else SgicmCitoDrugSemanticKey(atc, medicamento) -&gt; STC lookup key. chnm_id reached via ph_med_pres.medicamento -&gt; ph_medicamentos.chnm, not ph_med_pres.chnm (see Transformation Logic). Fallback covers protocol/combination regimen codes with no chnm at all (issue #51)</td>
+</tr>
+<tr>
+<td style="text-align: left;">route_source_value</td>
+<td style="text-align: left;">aux.chnm.vias_admin_id (falls back to sgicm.ph_med_pres.via_adm)</td>
+<td style="text-align: left;">InfarmedRouteSemanticKey(via) when chnm resolves, else SgicmCitoRouteSemanticKey(via) -&gt; STC lookup key</td>
+</tr>
+<tr>
+<td style="text-align: left;">visit_occurrence_id</td>
+<td style="text-align: left;">sgicm.ph_prescricoes_amb.t_episodio + episodio</td>
+<td style="text-align: left;">Synthetic: KS.ORGANIZATION + id_modulo + episodio</td>
+</tr>
+</tbody>
+</table>
+<h3 id="id-generation-synthetic-keys">ID Generation (Synthetic Keys)</h3>
+<p>drug_exposure_id = KS.ORGANIZATION + KS.DRUG_EXPOSURE.SGICM_PH_PRESCRICOES_AMB + id_modulo + prescricao x 100 + row_number()</p>
+<p>visit_occurrence_id = KS.ORGANIZATION + id_modulo + episodio (cast to Integer)</p>
+<p>id_modulo is derived from sgicm.ph_prescricoes_amb.t_episodio via COD_MODULO.KS_MAP. Matched
+against both COD_MODULO's short codes (CON/HDI/INT/URG/BLO/RAD, the dominant production
+format) and T_EPISODIO's legacy full Portuguese words (a residual ~147-row minority, at
+least for HDI) -- see DISCUSSION NOTES for the production breakdown. t_episodio="MED" has
+no COD_MODULO bucket of its own anywhere upstream (confirmed with the team on 2026-08-21)
+and is mapped onto COD_MODULO.CON (Consultas) rather than minting a new keyspace slot.</p>
+<h3 id="inclusion-criteria-assumptions">Inclusion Criteria &amp; Assumptions</h3>
+<ul>
+<li><strong>Prescription linkage via two id spaces:</strong> sgicm.ph_med_pres.prescricao is matched against sgicm.ph_prescricoes_amb.prescricao directly, OR (with lower priority) against ph_prescricoes_amb.prescricao_hdia, which links a Hospital de Dia infusion administration back to its ambulatory prescription under a separate id space (confirmed 2026-08-25). A direct .prescricao match always wins if both would match, so the two id spaces colliding on the same value can't produce duplicate drug_exposure rows.</li>
+<li><strong>suspensa is not used as a filter:</strong> sgicm.ph_prescricoes_amb.suspensa is NULL for 100% of rows per production column profiling (see sgicm_schemas/etc/rules/sgicm.ph_prescricoes_amb.yaml) -- any suspensa-based exclusion is a no-op, so none is applied here.</li>
+<li><strong>Date required:</strong> sgicm.ph_prescricoes_amb.data_presc must be non-null and within [REF_START_DATE, current date]. Previously this was ph_med_pres.dt_inicio -- switched to amb's own date per the hypothesis that dt_inicio is null/out-of-range specifically for ambulatory lines.</li>
+<li><strong>Protocol codes excluded:</strong> lines whose medicamento starts with PROTOCOL_MEDICAMENTO_PREFIX ("0900") are EXCLUDED (regimen level -&gt; EPISODE, sgicm_ph_prescricoes_amb_to_episode); the #51 fallback below now serves only the other chnm-less codes. The exclusion is applied as a POST-filter over an already row_number()-ed CTE (<code>numbered</code> -&gt; <code>resolved</code>), not inside the join that computes drug_exposure_id -- doing the latter would number the POST-exclusion rowset and shift the id of every surviving line after a 0900 line in the same prescricao versus upstream/main.</li>
+<li><strong>Drug identification required, chnm optional:</strong> sgicm.ph_med_pres.medicamento must match sgicm.ph_medicamentos.medicamento -- still an inner join, so a line whose medicamento can't be resolved this way is excluded. The aux.chnm bridge (med.chnm -&gt; aux.chnm.chnm_id) is now an OUTER join, not inner (see issue #51): protocol/combination regimen codes (medicamento prefixed <code>0900...</code>, e.g. "PULMAO AMIVANTAMAB + QT (CARBO+PEM) C1 &lt;80kg") have NULL chnm entirely -- ph_medicamentos.chnm identifies a single drug SKU, and these codes represent a bundled multi-drug regimen, not one. Requiring chnm silently excluded all such lines (hundreds of administrations per code in production, per issue #51's diagnostics) before they ever reached drug_source_value/STC. A line whose chnm doesn't resolve now falls back to the same medicamento+codigo_atc identification pattern already used by sgicm_ph_cito_preparacao_to_drug_exposure (SgicmCitoDrugSemanticKey / SgicmCitoRouteSemanticKey, keyed on the raw medicamento code and ph_med_pres.via_adm respectively), so the row still lands in drug_exposure and becomes visible to render-stc for curation, instead of being silently dropped. The aux.chnm join no longer requires atc to be non-null -- aux.chnm itself is built via an outer join to AtcLnk (see sgicm_ph_medicamentos_to_aux_chnm), so atc-less chnm rows are a legitimate, populated case, not a data gap.</li>
+<li><strong>Visit optional:</strong> the join to cdm.VisitOccurrence is now a LEFT OUTER JOIN, not inner -- ambulatory dispensing may not correspond to any tracked visit. NOTE: this does not by itself change the row count, since person_id (sourced only from v.person_id) is non-nullable on DrugExposure and the OmopJob framework automatically appends <code>WHERE person_id IS NOT NULL</code> for any such column -- rows with no visit match still get dropped at that guard. The outer join only matters if/when person_id can be resolved through a path other than v; flagged for discussion, not yet resolved.</li>
+<li><strong>End date clamping:</strong> If dt_fim &lt; data_presc, end date is set to data_presc. If dt_fim &gt; current date, end date is clamped to current date.</li>
+</ul>
+<p><strong>Column mapping</strong></p>
+<table>
+<thead>
+<tr>
+<th>CDM column</th>
+<th>Source</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>drug_exposure_id</code></td>
+<td><code>sgicm.ph_med_pres.prescricao</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_id</code></td>
+<td><code>sgicm.ph_med_pres.dt_inicio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_id</code></td>
+<td><code>amb_candidates.t_episodio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>person_id</code></td>
+<td><code>visit_occurrence.person_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_start_date</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>drug_exposure_end_date</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>verbatim_end_date</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>drug_type_concept_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>amb_candidates.episodio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>amb_candidates.t_episodio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_start_datetime</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>drug_exposure_end_datetime</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>drug_source_value</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>drug_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>drug_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>drug_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>route_source_value</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>route_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>route_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sgicm_ph_cito_preparacao_to_drug_exposure"><code>sgicm_ph_cito_preparacao_to_drug_exposure</code></h2>
+<p><strong>Reads:</strong> <code>sgicm.ph_cito_preparacao</code>, <code>sgicm.ph_cito_protocolo_pres</code>, <code>sgicm.ph_medicamentos</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p>Maps cytotoxic protocol administration sessions from the GlinTTHS cytotoxic module to the
+OMOP Drug Exposure table. Each row in sgicm.ph_cito_preparacao represents one administration
+session (one cycle-day visit to Hospital de Dia - Quimioterapia). Each drug prescribed for
+that session via sgicm.ph_cito_protocolo_pres produces one drug_exposure row.</p>
+<h3 id="transformation-logic_1">Transformation Logic</h3>
+<p>ph_cito_preparacao is the anchor — it is the unambiguous record of a patient attending
+for a specific administration on a specific date. ph_cito_protocolo_pres provides the
+drug lines prescribed for that protocol session (one row per drug per protocol day).
+Drug identification uses ph_medicamentos.medicamento (the true identity, confirmed
+unique: 37256 rows / 37256 distinct medicamento in production), enriched with
+codigo_atc when available; cytotoxic drugs are not in the CHNM catalog. Visit is
+linked via ph_cito_preparacao.t_episodio and episodio.</p>
+<p>codigo_atc is NOT required (confirmed 2026-08-25, same root cause class as issue #40):
+several IV oncology drugs given via Hospital de Dia have real administration volume in
+ph_cito_protocolo_pres but NULL codigo_atc in ph_medicamentos -- e.g. Amivantamab (154
+lines, 19 passing all other filters), Ipilimumab (169 lines / 59 passing), Trastuzumab
+Deruxtecan (861 / 231), Gemcitabina (7702 / 2519 combined), Topotecan (417 / 179),
+Lurbinectedina (24 / 5). Requiring codigo_atc silently excluded all of them. codigo_atc
+is coalesced to "" in the semantic key rather than dropped outright -- leaving it NULL
+would collapse drug_source_value to NULL entirely (SQL string concatenation propagates
+NULL through the whole key, not just the ATC segment), breaking the STC lookup for
+every drug, not just the ATC-less ones.</p>
+<h3 id="source-target-mapping_1">Source -&gt; Target Mapping</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">CDM Field</th>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">drug_exposure_id</td>
+<td style="text-align: left;">sgicm.ph_cito_preparacao.id_prep + row within session</td>
+<td style="text-align: left;">Synthetic: KS.ORGANIZATION + KS.DRUG_EXPOSURE.SGICM_PH_CITO_PREPARACAO + id_modulo + id_prep * 100 + row_number</td>
+</tr>
+<tr>
+<td style="text-align: left;">person_id</td>
+<td style="text-align: left;">cdm.visit_occurrence.person_id</td>
+<td style="text-align: left;">Resolved via visit join</td>
+</tr>
+<tr>
+<td style="text-align: left;">drug_exposure_start_date</td>
+<td style="text-align: left;">sgicm.ph_cito_preparacao.data_adm</td>
+<td style="text-align: left;">Administration date</td>
+</tr>
+<tr>
+<td style="text-align: left;">drug_exposure_end_date</td>
+<td style="text-align: left;">sgicm.ph_cito_preparacao.data_adm</td>
+<td style="text-align: left;">Same as start — single-day IV administration</td>
+</tr>
+<tr>
+<td style="text-align: left;">verbatim_end_date</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">Not applicable for single-day administration</td>
+</tr>
+<tr>
+<td style="text-align: left;">drug_type_concept_id</td>
+<td style="text-align: left;">32838</td>
+<td style="text-align: left;">EHR administration record</td>
+</tr>
+<tr>
+<td style="text-align: left;">quantity</td>
+<td style="text-align: left;">sgicm.ph_cito_protocolo_pres.dose</td>
+<td style="text-align: left;">Prescribed dose for this session</td>
+</tr>
+<tr>
+<td style="text-align: left;">dose_unit_source_value</td>
+<td style="text-align: left;">sgicm.ph_cito_protocolo_pres.unidade</td>
+<td style="text-align: left;">Unit of the prescribed dose (e.g. MG, MG/M2)</td>
+</tr>
+<tr>
+<td style="text-align: left;">route_source_value</td>
+<td style="text-align: left;">sgicm.ph_cito_protocolo_pres.via_adm</td>
+<td style="text-align: left;">SgicmCitoRouteSemanticKey(via) -&gt; STC lookup key</td>
+</tr>
+<tr>
+<td style="text-align: left;">drug_source_value</td>
+<td style="text-align: left;">sgicm.ph_medicamentos.codigo_atc + sgicm.ph_cito_protocolo_pres.medicamento</td>
+<td style="text-align: left;">SgicmCitoDrugSemanticKey(atc, medicamento) -&gt; STC lookup key</td>
+</tr>
+<tr>
+<td style="text-align: left;">sig</td>
+<td style="text-align: left;">sgicm.ph_cito_preparacao.ciclo + dia</td>
+<td style="text-align: left;">Formatted as "Cycle N D1"</td>
+</tr>
+<tr>
+<td style="text-align: left;">visit_occurrence_id</td>
+<td style="text-align: left;">sgicm.ph_cito_preparacao.t_episodio + episodio</td>
+<td style="text-align: left;">Synthetic: KS.ORGANIZATION + id_modulo + episodio</td>
+</tr>
+</tbody>
+</table>
+<h3 id="id-generation-synthetic-keys_1">ID Generation (Synthetic Keys)</h3>
+<p>drug_exposure_id = KS.ORGANIZATION + KS.DRUG_EXPOSURE.SGICM_PH_CITO_PREPARACAO + id_modulo + id_prep * 100 + row_number</p>
+<p>row_number is partitioned by id_prep and ordered by medicamento, giving each drug line
+within a session a unique offset (supports up to 99 drugs per session).</p>
+<p>visit_occurrence_id = KS.ORGANIZATION + id_modulo + episodio (cast to Integer)</p>
+<p>id_modulo is derived from sgicm.ph_cito_preparacao.t_episodio via COD_MODULO.KS_MAP.</p>
+<h3 id="inclusion-criteria-assumptions_1">Inclusion Criteria &amp; Assumptions</h3>
+<ul>
+<li><strong>Administration date required:</strong> sgicm.ph_cito_preparacao.data_adm must fall within [REF_START_DATE, current date].</li>
+<li><strong>Numeric episodio required:</strong> sgicm.ph_cito_preparacao.episodio must match ^[0-9]+$ — non-numeric values are excluded.</li>
+<li><strong>ATC code optional:</strong> sgicm.ph_medicamentos.codigo_atc is no longer required (2026-08-25 fix) -- medicamento alone is the drug identity, codigo_atc is enrichment coalesced to "" when absent. A drug with no ATC still produces a drug_exposure row, just with drug_concept_id falling back to the framework default (0) unless render-stc/manual curation adds an STC entry keyed on the ATC-less code.</li>
+<li><strong>Visit required:</strong> episodio must match a visit_occurrence_id in the CDM. Rows with no matching visit are silently excluded.</li>
+<li><strong>Status filter pending:</strong> citp.flag_estado filter not yet applied — valid state values must be confirmed (see issue #4).</li>
+<li><strong>Protocol versioning pending:</strong> ph_cito_protocolo_pres.versao and id_act semantics unconfirmed — filtering to active version may be required (see issue #4).</li>
+</ul>
+<p><strong>Column mapping</strong></p>
+<table>
+<thead>
+<tr>
+<th>CDM column</th>
+<th>Source</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>drug_exposure_id</code></td>
+<td><code>sgicm.ph_cito_preparacao.id_prep</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_id</code></td>
+<td><code>sgicm.ph_cito_protocolo_pres.medicamento</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_id</code></td>
+<td><code>sgicm.ph_cito_preparacao.t_episodio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>person_id</code></td>
+<td><code>visit_occurrence.person_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_start_date</code></td>
+<td><code>sgicm.ph_cito_preparacao.data_adm</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_end_date</code></td>
+<td><code>sgicm.ph_cito_preparacao.data_adm</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_type_concept_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td><code>sgicm.ph_cito_protocolo_pres.dose</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sig</code></td>
+<td><code>sgicm.ph_cito_preparacao.ciclo</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sig</code></td>
+<td><code>sgicm.ph_cito_preparacao.dia</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>sgicm.ph_cito_preparacao.episodio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>sgicm.ph_cito_preparacao.t_episodio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dose_unit_source_value</code></td>
+<td><code>sgicm.ph_cito_protocolo_pres.unidade</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_start_datetime</code></td>
+<td><code>sgicm.ph_cito_preparacao.data_adm</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_exposure_end_datetime</code></td>
+<td><code>sgicm.ph_cito_preparacao.data_adm</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_source_value</code></td>
+<td><code>sgicm.ph_cito_protocolo_pres.medicamento</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_source_value</code></td>
+<td><code>sgicm.ph_medicamentos.codigo_atc</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>drug_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>drug_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>drug_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>route_source_value</code></td>
+<td><code>sgicm.ph_cito_protocolo_pres.via_adm</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>route_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>route_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cleaning">Cleaning</h2>
+<ul>
+<li><code>del_drugs_with_no_person</code> — Delete DrugExposure rows that reference a non-existent person.</li>
+<li><code>del_drugs_with_future_date</code> — Delete DrugExposure rows whose start or end date is in the future.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

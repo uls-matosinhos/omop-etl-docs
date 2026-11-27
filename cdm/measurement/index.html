@@ -1,0 +1,2530 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How the ULSM (Unidade Local de Saúde de Matosinhos) OMOP CDM is built">
+      
+      
+      
+      
+        <link rel="prev" href="../drug_exposure/">
+      
+      
+        <link rel="next" href="../observation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>MEASUREMENT - ULSM OMOP CDM — ETL documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#measurement" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="ULSM OMOP CDM — ETL documentation" class="md-header__button md-logo" aria-label="ULSM OMOP CDM — ETL documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ULSM OMOP CDM — ETL documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MEASUREMENT
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="ULSM OMOP CDM — ETL documentation" class="md-nav__button md-logo" aria-label="ULSM OMOP CDM — ETL documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ULSM OMOP CDM — ETL documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CDM tables
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CDM tables
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CDM tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../person/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PERSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../observation_period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OBSERVATION_PERIOD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../death/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DEATH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visit_occurrence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VISIT_OCCURRENCE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visit_detail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VISIT_DETAIL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../condition_occurrence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CONDITION_OCCURRENCE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../procedure_occurrence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PROCEDURE_OCCURRENCE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drug_exposure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DRUG_EXPOSURE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MEASUREMENT
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MEASUREMENT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sinus_cli_items_resultado_to_measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sinus_cli_items_resultado_to_measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sinus_cli_prog_registo_to_measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sinus_cli_prog_registo_to_measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sgd_sys_diagnosticos_doente_metastasis_to_measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sgd_sys_diagnosticos_doente_metastasis_to_measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clinidata_dt_resultado_to_measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        clinidata_dt_resultado_to_measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clinidata_new_dtw_test_result_to_measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        clinidata_new_dtw_test_result_to_measurement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="clinidata_new_dtw_test_result_to_measurement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-the-sclinico-bridge-still-applies-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the SClinico bridge still applies here
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-target-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source -&gt; Target Mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-join-graph-curadoria-query-branch-1-only-branches-23-are-pending-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (a) Join graph (curadoria-query branch 1 only; branches 2/3 are pending-
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-measurement_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (b) measurement_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-filters-the-curadoria-query-where-plus-what-the-view-baked-in-silently" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (c) Filters (the curadoria-query WHERE, PLUS what the view baked in silently)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#g-idehospitalar-dedup-num_processo-has-no-schema-level-uniqueness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (g) IdeHospitalar dedup - num_processo has no SCHEMA-level uniqueness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dba-must-confirm-portedassumed-not-independently-re-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DBA MUST CONFIRM (ported/assumed, not independently re-verified)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-censored-signed-numeric-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (d) Censored / signed numeric results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#h-unit_source_value-folds-in-the-rubric-identity-and-is-sanitized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (h) unit_source_value folds in the rubric identity, and is sanitized
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-measurement_datemeasurement_datetime-fallback-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (i) measurement_date/measurement_datetime fallback chain
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f-value_source_value-is-suppressed-disclosure-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (f) value_source_value is suppressed - disclosure control
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#note_ecog_to_measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        note_ecog_to_measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cleaning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cleaning
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../observation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OBSERVATION
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../note/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NOTE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../episode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EPISODE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../episode_event/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EPISODE_EVENT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../care_site/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CARE_SITE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../condition_era/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CONDITION_ERA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drug_era/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DRUG_ERA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cleaning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Derived tables and cleaning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vocabularies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vocabularies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vocabulary-jobs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local vocabulary jobs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sinus_cli_items_resultado_to_measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sinus_cli_items_resultado_to_measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sinus_cli_prog_registo_to_measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sinus_cli_prog_registo_to_measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sgd_sys_diagnosticos_doente_metastasis_to_measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sgd_sys_diagnosticos_doente_metastasis_to_measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clinidata_dt_resultado_to_measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        clinidata_dt_resultado_to_measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clinidata_new_dtw_test_result_to_measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        clinidata_new_dtw_test_result_to_measurement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="clinidata_new_dtw_test_result_to_measurement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-the-sclinico-bridge-still-applies-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the SClinico bridge still applies here
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-target-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source -&gt; Target Mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-join-graph-curadoria-query-branch-1-only-branches-23-are-pending-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (a) Join graph (curadoria-query branch 1 only; branches 2/3 are pending-
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-measurement_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (b) measurement_id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-filters-the-curadoria-query-where-plus-what-the-view-baked-in-silently" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (c) Filters (the curadoria-query WHERE, PLUS what the view baked in silently)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#g-idehospitalar-dedup-num_processo-has-no-schema-level-uniqueness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (g) IdeHospitalar dedup - num_processo has no SCHEMA-level uniqueness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dba-must-confirm-portedassumed-not-independently-re-verified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DBA MUST CONFIRM (ported/assumed, not independently re-verified)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-censored-signed-numeric-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (d) Censored / signed numeric results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#h-unit_source_value-folds-in-the-rubric-identity-and-is-sanitized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (h) unit_source_value folds in the rubric identity, and is sanitized
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-measurement_datemeasurement_datetime-fallback-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (i) measurement_date/measurement_datetime fallback chain
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f-value_source_value-is-suppressed-disclosure-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        (f) value_source_value is suppressed - disclosure control
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#note_ecog_to_measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        note_ecog_to_measurement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cleaning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cleaning
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="measurement">MEASUREMENT</h1>
+<h2 id="sinus_cli_items_resultado_to_measurement"><code>sinus_cli_items_resultado_to_measurement</code></h2>
+<p><strong>Reads:</strong> <code>sinus.cli_items_resultado</code>, <code>sinus.mcdt_res_detalhe</code>, <code>sinus.car_cartao_ut</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Column mapping</strong></p>
+<table>
+<thead>
+<tr>
+<th>CDM column</th>
+<th>Source</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measurement_id</code></td>
+<td><code>sinus.cli_items_resultado.cli_item_resultado_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>person_id</code></td>
+<td><code>sinus.car_cartao_ut.nir</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_date</code></td>
+<td><code>sinus.cli_items_resultado.data_registo</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_type_concept_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>operator_concept_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>value_as_number</code></td>
+<td><code>sinus.cli_items_resultado.resultado</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>measurement_datetime</code></td>
+<td><code>sinus.cli_items_resultado.data_registo</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_source_value</code></td>
+<td><code>sinus.cli_items_resultado.outro_mcdt</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_source_value</code></td>
+<td><code>sinus.cli_items_resultado.item_mcdt_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>measurement_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>measurement_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>unit_source_value</code></td>
+<td><code>sinus.cli_items_resultado.item_mcdt_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unit_source_value</code></td>
+<td><code>sinus.cli_items_resultado.unidade</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unit_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>unit_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>unit_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>value_source_value</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>value_as_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>value_as_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sinus_cli_prog_registo_to_measurement"><code>sinus_cli_prog_registo_to_measurement</code></h2>
+<p><strong>Reads:</strong> <code>sinus.cli_prog_registo</code>, <code>sinus.car_cartao_ut</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Column mapping</strong></p>
+<table>
+<thead>
+<tr>
+<th>CDM column</th>
+<th>Source</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measurement_id</code></td>
+<td><code>sinus.cli_prog_registo.prog_registo_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>person_id</code></td>
+<td><code>sinus.car_cartao_ut.nir</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_date</code></td>
+<td><code>sinus.cli_prog_registo.data_registo</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_type_concept_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>operator_concept_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>value_as_number</code></td>
+<td><code>sinus.cli_prog_registo.valor</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>sinus.cli_prog_registo.episodio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_datetime</code></td>
+<td><code>sinus.cli_prog_registo.data_registo</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_source_value</code></td>
+<td><code>sinus.cli_prog_registo.tipo_dado_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>measurement_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>measurement_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>unit_source_value</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>unit_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>unit_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>unit_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>value_source_value</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>value_as_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>value_as_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sgd_sys_diagnosticos_doente_metastasis_to_measurement"><code>sgd_sys_diagnosticos_doente_metastasis_to_measurement</code></h2>
+<p><strong>Reads:</strong> <code>sgd.sys_diagnosticos_doente</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p>Metastasis as a MEASUREMENT (OHDSI OnRamp / Oncology 'Cancer Modifier').</p>
+<p>Same source as sgd_sys_diagnosticos_doente_to_condition_occurrence. ICD-10
+secondary malignant neoplasms (com.metastasis.METASTASIS_MEASUREMENT_PREFIXES,
+C77-C79) become one measurement each; the condition job drops C78/C79.
+OPEN USER QUESTION - C77 (lymph nodes): owner decided BOTH tables (it can be
+a lymphoma); to make this C78/C79 only, edit that one constant line.</p>
+<p>The concept is resolved ONLY through the semantic key and the STC:
+measurement_source_value = 'versao:diagnostico/icd10:c787/measurement' -&gt;
+Cancer Modifier concept (Measurement domain); unmapped -&gt; 0. Nothing here
+hardcodes it. See docs/jobs.md for the STC rows to load. STC handling is
+SingleStcOmopJob's: one active row per source_code (lowest target_concept_id),
+so several active rows never duplicate; a code with only invalid rows stays,
+unmapped.</p>
+<p>Fields:
+  measurement_id          KS.ORGANIZATION + KS.MEASUREMENT.<slot> + the source
+                          row's x_id: deterministic, independent of batch
+                          composition, no row_number(). ASSUMPTION (unverified):
+                          x_id is stable while the landed sys_diagnosticos_doente
+                          rows are not re-ingested; the table has no natural
+                          key. Re-ingest =&gt; reload with --no-incremental.
+  measurement_datetime    dta_registo verbatim; NULL when dta_registo is NULL.
+  measurement_date        date(dta_registo); when dta_registo is NULL, the
+                          visit's start date (else end date), as the condition
+                          job does (its clamp is NOT applied to a real
+                          dta_registo, so date and datetime always agree).
+                          Needed because the condition job drops C78/C79 rows
+                          whatever their date: skipping the undated ones here
+                          would lose them from every table. No dta_registo AND
+                          no loaded visit =&gt; no date =&gt; row skipped (the only
+                          remaining loss). RUN ORDER: after the visit jobs.
+  value_as_concept_id     9191 'Positive', always.
+  type concept            32817 'EHR' (verified). The repo default 32838 is
+                          'EHR prescription', wrong for a diagnosis, so not reused.
+  measurement_event_id    NOT emitted. C78/C79 have no condition row to link to,
+                          and a C77 condition id is a per-batch row_number,
+                          not derivable here. (Locked omop_schemas 5.9.2 has the
+                          column as BIGINT; the &gt;=5.6.0 floor and the installed
+                          test env are INT32.)</p>
+<p>INCREMENTAL: iterator dta_registo (source) and checkpoint measurement_datetime
+(= dta_registo) are the same instant, so the executor's <code>&gt; checkpoint</code> delete
+and reload windows coincide exactly (no duplicate ids at the boundary).
+The visit is joined deduplicated (min start / min end per visit_occurrence_id),
+so a repeated visit id never duplicates a measurement.
+Undated rows (fallback date) are unreachable incrementally: the executor
+filters the source with <code>dta_registo &gt; checkpoint</code> and NULL never passes.
+They are loaded by a full (--no-incremental) load and, because their
+measurement_datetime is NULL, are never matched by the executor's
+<code>measurement_datetime &gt; checkpoint</code> delete: they persist, are not duplicated,
+and undated rows that first arrive after a full load wait for the next full
+load. (Giving them a fallback datetime instead would make the delete wipe
+them on every incremental run with nothing to reload them: worse.)
+overwrite_lag = 30 days re-reads the last 30 days each run, so rows arriving
+late (dta_registo &lt;= checkpoint but &gt; checkpoint - 30d) are kept; older late
+rows are lost until a --no-incremental reload. A --no-incremental reload is
+also REQUIRED after STC changes: measurement_concept_id is fixed at load time.</p>
+<p><strong>Column mapping</strong></p>
+<table>
+<thead>
+<tr>
+<th>CDM column</th>
+<th>Source</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measurement_id</code></td>
+<td><code>sgd.sys_diagnosticos_doente.x_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>person_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>measurement_date</code></td>
+<td><code>sgd.sys_diagnosticos_doente.dta_registo</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_datetime</code></td>
+<td><code>sgd.sys_diagnosticos_doente.dta_registo</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_type_concept_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>sgd.sys_diagnosticos_doente.num_episodio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>sgd.sys_diagnosticos_doente.cod_modulo</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_source_value</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>measurement_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(anon_1.target_concept_id, NULL, anon_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>measurement_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(anon_1.target_concept_id, NULL, anon_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>measurement_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>unit_source_value</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>unit_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(anon_1.target_concept_id, NULL, anon_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>unit_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(anon_1.target_concept_id, NULL, anon_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>unit_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>value_source_value</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>value_as_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(anon_1.target_concept_id, wrapper.value_as_concept_id, anon_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>value_as_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(anon_1.target_concept_id, wrapper.value_as_concept_id, anon_1.source_concept_id, 0)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="clinidata_dt_resultado_to_measurement"><code>clinidata_dt_resultado_to_measurement</code></h2>
+<p><strong>Reads:</strong> <code>clinidata_sbe.dtresultado</code>, <code>clinidata_sbe.dtanalextra</code>, <code>clinidata_sbe.dtanalise</code>, <code>clinidata_sbe.dtdoente</code>, <code>clinidata_sbe.dtcartao</code>, <code>clinidata_sbe.tbarubver</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.person</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Column mapping</strong></p>
+<table>
+<thead>
+<tr>
+<th>CDM column</th>
+<th>Source</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measurement_id</code></td>
+<td><code>clinidata_sbe.dtanalextra.navn</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>person_id</code></td>
+<td><code>person.person_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_date</code></td>
+<td><code>clinidata_sbe.dtanalextra.datarealizacao</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>operator_concept_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>value_as_number</code></td>
+<td><code>clinidata_sbe.dtresultado.resultado</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>clinidata_sbe.dtdoente.numepisodio</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>clinidata_sbe.dtdoente.modulo</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_datetime</code></td>
+<td><code>clinidata_sbe.dtanalextra.datarealizacao</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_type_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>measurement_source_value</code></td>
+<td><code>clinidata_sbe.dtresultado.vrubrica</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>measurement_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>measurement_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>unit_source_value</code></td>
+<td><code>clinidata_sbe.tbarubver.unidt</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unit_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>unit_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>unit_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>value_source_value</code></td>
+<td><code>clinidata_sbe.dtresultado.resultado</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>value_as_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>value_as_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="clinidata_new_dtw_test_result_to_measurement"><code>clinidata_new_dtw_test_result_to_measurement</code></h2>
+<p><strong>Reads:</strong> <code>clinidata.dtw_test_result</code>, <code>clinidata.dtw_exam_result</code>, <code>clinidata.dtw_episode_exam</code>, <code>clinidata.dtw_episode</code>, <code>clinidata.dtw_patient_institution</code>, <code>clinidata.dtv_ext_patient_episode</code>, <code>clinidata.tbw_ext_patient_episode_type</code>, <code>clinidata.tbw_ex_version_comp</code>, <code>clinidata.tbw_ex_unit</code>, <code>clinidata.dtw_test_result_micro</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.person</code></p>
+<p>Map native MaxData lab results (<code>dtw_test_result</code> and its join graph) to
+OMOP MEASUREMENT, for sites that carry no <code>clinidatares</code>/<code>clinidatares_2</code>
+convenience view over that schema.</p>
+<p>ULS Matosinhos is the confirmed case: a full live-schema reflection found
+zero matches for either view name anywhere in its Oracle schema (only the
+underlying normalized MaxData LIS tables exist there; see
+clinidata-new-schemas#38). This REPLACES the retired
+<code>clinidata_new_clinidatares_to_measurement</code> job (chtmadlab-only; deleted
+because chtmadlab was the only site it could ever run against), reproducing
+the SAME chemistry-result partition by joining the normalized schema
+directly. The real chtmadlab <code>clinidatares</code> VIEW DEFINITION (the "curadoria
+query", supplied by the requester) is the ground truth for which
+tables/columns/joins/filters reconstruct each of the old view's output
+columns - cross-checked column-by-column against ULSM's own reflected
+schema.</p>
+<h3 id="why-the-sclinico-bridge-still-applies-here">Why the SClinico bridge still applies here</h3>
+<p>The KEYSPACE docstring (<code>com/enum.py</code>) warns that NATIVE <code>dtw_*</code>/<code>dbb_*</code>
+tables normally reach the person via a SEPARATE bridge
+(<code>dtw_patient_id_by_patient</code> + <code>person_crosswalk_cte</code>) and get a MINTED
+visit, because most of those tables carry no SClinico identifiers at all.
+Lab results are the EXCEPTION: the curadoria query itself outputs
+<code>numprocesso</code>/<code>numepisodio</code>/<code>modulo</code> columns, proving chtmadlab's own
+view reconstructs the SClinico identifiers from this same normalized schema.
+The columns it uses to do so:
+  * <code>numprocesso</code>  &lt;- <code>dtw_patient_institution.ext_patient_code</code>
+  * <code>numepisodio</code>  &lt;- <code>dtv_ext_patient_episode.ext_patient_episode_code</code>
+  * <code>modulo</code>       &lt;- <code>tbw_ext_patient_episode_type.code</code>
+So this job rides the SAME SClinico patient/visit spine the retired
+clinidatares job used (<code>IdeHospitalar</code> + the
+<code>ORG + build_mapping(modulo) + numepisodio</code> visit formula), not the native
+crosswalk/minted-visit path - that path is for tables (blood-bank <code>dbb_*</code>)
+that have no equivalent bridge columns.</p>
+<h3 id="source-target-mapping">Source -&gt; Target Mapping</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">CDM field</th>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">measurement_id</td>
+<td style="text-align: left;">ks + dtw_test_result.id</td>
+<td style="text-align: left;">see (b)</td>
+</tr>
+<tr>
+<td style="text-align: left;">person_id</td>
+<td style="text-align: left;">IdeHospitalar.num_ident_regional</td>
+<td style="text-align: left;">joined on numprocesso</td>
+</tr>
+<tr>
+<td style="text-align: left;">visit_occurrence_id</td>
+<td style="text-align: left;">modulo + numepisodio</td>
+<td style="text-align: left;">standard SClinico visit formula</td>
+</tr>
+<tr>
+<td style="text-align: left;">measurement_date</td>
+<td style="text-align: left;">COALESCE(collection_date, processing_start_date, dtw_episode.start_date)</td>
+<td style="text-align: left;">see (i)</td>
+</tr>
+<tr>
+<td style="text-align: left;">operator_concept_id</td>
+<td style="text-align: left;">parsed from normal_value's censoring prefix</td>
+<td style="text-align: left;">see (d), shared helper</td>
+</tr>
+<tr>
+<td style="text-align: left;">value_as_number</td>
+<td style="text-align: left;">dtw_test_result.normal_value (numeric coercion)</td>
+<td style="text-align: left;">see (d)</td>
+</tr>
+<tr>
+<td style="text-align: left;">measurement_source_value</td>
+<td style="text-align: left;">dtw_test_result.ex_test_id</td>
+<td style="text-align: left;">ClinidataNewMeasurementSemanticKey -&gt; STC, see (c)</td>
+</tr>
+<tr>
+<td style="text-align: left;">unit_source_value</td>
+<td style="text-align: left;">tbw_ex_unit.name (via traditional_unity_id)</td>
+<td style="text-align: left;">ClinidataNewMeasurementUnitSemanticKey(num_rubrica=ex_test_id) -&gt; STC, see (c), (h)</td>
+</tr>
+<tr>
+<td style="text-align: left;">value_source_value</td>
+<td style="text-align: left;">NULL</td>
+<td style="text-align: left;">suppressed, see (f)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-join-graph-curadoria-query-branch-1-only-branches-23-are-pending-">(a) Join graph (curadoria-query branch 1 only; branches 2/3 are pending-</h3>
+<p>order placeholder rows with every clinical column NULL and are already
+excluded by the <code>normal_value</code> filter below, exactly as the old view's
+<code>resultado</code> filter excluded them from its output)</p>
+<pre><code>dtw_test_result (tr)
+  -&gt; dtw_exam_result (er)            tr.exam_result_id = er.id
+  -&gt; dtw_episode_exam (ee)           er.episode_exam_id = ee.id
+  -&gt; dtw_episode (ep)                ee.episode_id = ep.id
+  -&gt; dtw_patient_institution (pi)    (pi.patient_id, pi.institution_id) = (ep.patient_id, ep.institution_id)
+  -&gt; dtv_ext_patient_episode (dep)   ep.ext_patient_episode_id = dep.id
+  -&gt; tbw_ext_patient_episode_type (pet)  dep.ext_patient_episode_type_id = pet.id
+  -&gt; tbw_ex_version_comp (evc)       (evc.ex_version_id, evc.ex_test_id) = (er.last_version_exam_id, tr.ex_test_id)
+  -&gt; tbw_ex_unit (unit), OUTER       evc.traditional_unity_id = unit.id
+  -&gt; dtw_test_result_micro (micro), OUTER, anti-joined  micro.test_result_id = tr.id
+  -&gt; IdeHospitalar (h), DEDUPED first (see (g))  safe_bigint(pi.ext_patient_code) = h_dedup.num_processo
+  -&gt; cdm.Person (p)                  p.person_id = h_dedup.num_ident_regional
+</code></pre>
+<p>Every join above is INNER except <code>unit</code> (<code>traditional_unity_id</code> is
+nullable - a rubric with no configured unit still keeps its result) and
+<code>micro</code> (existence-only anti-join, see below). All INNER joins therefore
+drop a source row with no match.</p>
+<p>No hop through <code>tbw_ex_test</code>/<code>tbw_ex_exam</code> for the join graph itself:
+<code>tbw_ex_exam</code> still has no model in <code>clinidata_new_schemas</code>, and even
+though <code>tbw_ex_test</code> now does (used by the CONCEPT job below), this job
+does not need it either. The old ULSM-reflection draft of this job routed
+<code>tr.ex_test_id -&gt; et.id</code>, <code>et.exam_id -&gt; ex.id</code>, <code>ex.version_id -&gt;
+evc.ex_version_id</code> through those two catalog tables; the landed schema
+reaches the same <code>evc</code> row without them, since <code>dtw_exam_result</code> already
+carries the exam-version FK directly on <code>last_version_exam_id</code> (NOT
+<code>version</code>, which is an unrelated optimistic-lock row-version counter), and
+<code>dtw_test_result.ex_test_id</code> already holds the same identity value
+<code>tbw_ex_test.id</code> would. This route is arguably MORE correct than the
+original draft's static <code>tbw_ex_exam.version_id</code> hop: <code>last_version_exam_id</code>
+reflects the version actually used for THIS historical result.</p>
+<h3 id="b-measurement_id">(b) measurement_id</h3>
+<p>Unlike <code>clinidatares</code> (KEYLESS - the retired job minted a dense
+<code>row_number()</code> ordinal for exactly this reason), each <code>dtw_test_result</code>
+row already carries a real numeric surrogate PK (<code>id</code>, <code>NUMBER(12,0)</code>,
+one row per rubric/test result). No ordinal needs minting here: <code>ks + tr.id</code>
+is already dense, content-stable, and reproducible across builds.</p>
+<h3 id="c-filters-the-curadoria-query-where-plus-what-the-view-baked-in-silently">(c) Filters (the curadoria-query WHERE, PLUS what the view baked in silently)</h3>
+<p>A source row is kept only when it is:
+  * a CHEMISTRY result - no matching <code>dtw_test_result_micro</code> row
+    (<code>micro.id IS NULL</code>). At this schema, microbiology detail lives in a
+    SEPARATE child table instead of denormalized columns, so "no micro row"
+    is the chemistry-only partition. Microbiology remains OUT OF SCOPE for
+    this release.
+  * a row with a usable result and person key - <code>normal_value</code>
+    non-empty/non-null and <code>ext_patient_code</code> non-null.
+  * VALIDATED - <code>dtw_episode_exam.validated &gt;= 4</code>. chtmadlab's
+    <code>clinidatares</code> VIEW baked this gate into its own WHERE clause, so it
+    was always live for chtmadlab even though the old job never expressed it
+    in code. This schema has no such view, so the gate MUST be made explicit
+    here, or these measurements would include un-validated/pending results
+    that chtmadlab's view never emitted. DBA MUST CONFIRM <code>4</code> is still the
+    correct validated-or-above threshold at every site this job runs against
+    (chtmadlab's own catalog value, carried over as the best-available
+    candidate).
+  * ACTIVE and not orphaned - <code>dtw_episode_exam.active IS TRUE</code>,
+    <code>dtw_episode_exam.deleted_by_parent IS FALSE</code>, <code>dtw_episode.active IS
+    TRUE</code>.
+    DBA MUST CONFIRM these three against the curadoria query text; they were
+    not directly visible as WHERE predicates in the supplied query (which
+    selects against chtmadlab's already-filtered VIEW) but are the standard
+    MaxData "not soft-deleted" gate on every native <code>dtw_*</code> header row - a
+    row failing them would not exist in ANY per-site view either.
+  * ON THE BULLETIN - <code>tbw_ex_version_comp.show_in_bulletin IS TRUE</code>. Excludes
+    internal/QC-only rubric versions that a lab never reports out. DBA MUST
+    CONFIRM this predicate is actually load-bearing (it narrows
+    TbwExVersionComp, not the result row itself).</p>
+<h3 id="g-idehospitalar-dedup-num_processo-has-no-schema-level-uniqueness">(g) IdeHospitalar dedup - num_processo has no SCHEMA-level uniqueness</h3>
+<p><code>IdeHospitalar.num_processo</code> carries no uniqueness CONSTRAINT (only
+<code>num_sequencial</code> does - it FKs to <code>IdeIdentificacao.num_sequencial</code>),
+and the original <code>clinidata-sclinico-to-omop</code> job joined it the same way,
+unguarded (<code>clinidata_dt_resultado.py</code>, <code>c.numprocesso == h.num_processo</code>).
+CONFIRMED (site DBA): in practice <code>num_processo</code> never collides across
+patients. <code>h_dedup</code> below is kept anyway as a defensive no-op - picking
+the lowest <code>num_ident_regional</code> deterministically for a hypothetical
+collision instead of fanning one <code>dtw_test_result</code> row into multiple
+MEASUREMENT rows under the same <code>measurement_id</code>, mirroring
+<code>com/func.py</code>'s <code>person_crosswalk_cte</code> guard against this exact class
+of non-unique bridge key. Costs nothing when the key is in fact unique.</p>
+<h3 id="dba-must-confirm-portedassumed-not-independently-re-verified">DBA MUST CONFIRM (ported/assumed, not independently re-verified)</h3>
+<ul>
+<li><code>ext_patient_code</code> (numprocesso) -&gt; <code>IdeHospitalar.num_processo</code>
+  resolves 1:1 to a single <code>num_ident_regional</code> - CONFIRMED, see (g).</li>
+<li><code>tbw_ex_version_comp.traditional_unity_id</code> (not
+  <code>international_unity_id</code>) is the unit actually reported; swap if a
+  site's bulletin convention differs.</li>
+<li><code>dtw_test_result.ex_test_id</code> is treated as the rubric identity, the same
+  semantic role the retired job gave <code>clinidatares.num_rubrica</code> (different
+  id space - MaxData's own internal test surrogate, not a pre-migration
+  catalog number). Used directly here rather than via a joined
+  <code>tbw_ex_test.id</code>, since <code>measurement_source_value</code> only needs the
+  identity value, not the catalog name; same identity value either way (see
+  (a)). <code>jobs/concept/clinidata_new_dtw_test_result.py</code>'s
+  <code>clinidata_new_rubrica_to_concept</code> sources the SAME <code>ex_test_id</code> into
+  CONCEPT so <code>source_to_concept_map</code> resolves it, joining <code>TbwExTest</code>
+  there for the real <code>concept_name</code>.</li>
+</ul>
+<h3 id="d-censored-signed-numeric-results">(d) Censored / signed numeric results</h3>
+<p>Delegates to the shared <code>parse_censored_numeric</code> helper (<code>com/func.py</code>).
+<code>normal_value</code> may carry a <code>&lt;</code>/<code>&lt;=</code>/<code>&gt;</code>/<code>&gt;=</code> prefix or be a plain
+signed number; a value that is not numeric after stripping any operator
+yields NULL for both <code>value_as_number</code> and <code>operator_concept_id</code>.</p>
+<h3 id="h-unit_source_value-folds-in-the-rubric-identity-and-is-sanitized">(h) <code>unit_source_value</code> folds in the rubric identity, and is sanitized</h3>
+<p><code>num_rubrica</code> (<code>ex_test_id</code>) is folded into the unit key alongside
+<code>unidade</code> - without it, two rubrics that happen to share a unit label
+(e.g. "mg/dL") would render as ONE <code>unit_source_value</code> row with no way to
+tell, from the source values alone, which measurement(s) it belongs to.
+<code>unidade</code> is also sanitized (<code>/</code> and <code>:</code> replaced with <code>_</code>) before
+entering the key: those characters are the key's OWN delimiters, and a raw
+"mg/dL" would corrupt the string that <code>render-stc</code>'s
+<code>split_part(source_value, '/', N)</code> parses (measured on real
+sclinico-to-omop production data - a unit's own <code>/</code> shifted every field
+after it, resolving the wrong <code>dst_key</code>). Mirrors sclinico-to-omop's
+<code>SinusMcdtUnitSemanticKey(mcdt=...)</code> + <code>outro_mcdt_label</code>/<code>unidade_label</code>
+fixes (c0e7054).</p>
+<h3 id="i-measurement_datemeasurement_datetime-fallback-chain">(i) <code>measurement_date</code>/<code>measurement_datetime</code> fallback chain</h3>
+<p><code>dtw_episode_exam.collection_date</code> is NEVER populated at ULS Matosinhos
+(0 of 15,915,058 joined rows, confirmed against production -
+clinidata-new-sclinico-to-omop#73), so using it alone left every
+MEASUREMENT row from this job with a NULL date. Falls back through
+<code>processing_start_date</code> (~100% populated at this site) to
+<code>dtw_episode.start_date</code> - the only column in the whole join graph the
+schema itself guarantees <code>NOT NULL</code>, so every site keeps a usable date
+even where the more specific columns are unpopulated. Order picked by
+specificity: the more granular the timestamp, the closer to the actual
+clinical event.</p>
+<h3 id="f-value_source_value-is-suppressed-disclosure-control">(f) <code>value_source_value</code> is suppressed - disclosure control</h3>
+<p><code>normal_value</code> is unbounded free text, render-stc renders one row per
+distinct <code>*_source_value</code> into the site vocabulary repo, so emitting it
+would leak every distinct free-text clinical result as a vocabulary source
+code (measured impact on the identical construct: sclinico-to-omop
+<code>62d9fe1</code>). <code>value_source_value</code> is <code>NULL</code>; the numeric content is
+already carried by <code>value_as_number</code>.</p>
+<p><strong>Column mapping</strong></p>
+<table>
+<thead>
+<tr>
+<th>CDM column</th>
+<th>Source</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measurement_id</code></td>
+<td><code>clinidata.dtw_test_result.id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>person_id</code></td>
+<td><code>person.person_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_date</code></td>
+<td><code>clinidata.dtw_episode_exam.collection_date</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_date</code></td>
+<td><code>clinidata.dtw_episode_exam.processing_start_date</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_date</code></td>
+<td><code>clinidata.dtw_episode.start_date</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_datetime</code></td>
+<td><code>clinidata.dtw_episode_exam.collection_date</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_datetime</code></td>
+<td><code>clinidata.dtw_episode_exam.processing_start_date</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_datetime</code></td>
+<td><code>clinidata.dtw_episode.start_date</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_type_concept_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>operator_concept_id</code></td>
+<td><code>clinidata.dtw_test_result.normal_value</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>value_as_number</code></td>
+<td><code>clinidata.dtw_test_result.normal_value</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>clinidata.dtv_ext_patient_episode.ext_patient_episode_code</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>clinidata.tbw_ext_patient_episode_type.code</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_source_value</code></td>
+<td><code>clinidata.dtw_test_result.ex_test_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>measurement_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>measurement_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>unit_source_value</code></td>
+<td><code>clinidata.tbw_ex_unit.name</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unit_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>unit_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>unit_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>value_source_value</code></td>
+<td><code>clinidata.dtw_test_result.normal_value</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>value_as_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>value_as_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="note_ecog_to_measurement"><code>note_ecog_to_measurement</code></h2>
+<p><strong>Reads:</strong> <code>omop_cdm_ohdsi.note</code></p>
+<p>ECOG performance status score (0-4) mined from free-text clinical notes.</p>
+<p>Companion of note_ecog_to_observation (same regex hit, same person / date /
+visit): that job carries the pre-coordinated grade concept, this one the
+numeric score. Reads the already-loaded NOTE table, so it covers every note
+source loaded by the *_to_note jobs. RUN ORDER: after every *_to_note job.
+The regex (see sclinico_to_omop_falcon.com.ecog) skips what it cannot resolve:
+ranges, dates, negations, units, ECOG inside words, scores outside 0-4. At
+most one measurement per note (the first mention).</p>
+<p>Fields:
+  measurement_concept_id  ONLY through the STC: measurement_source_value
+                          'escala/ecog/measurement' -&gt; LOINC 89247-1 'ECOG
+                          Performance Status score' (concept 36305384,
+                          Measurement, standard; see docs/jobs.md). No STC
+                          row -&gt; 0.
+  value_as_number         the score, 0-4. unit_concept_id stays 0 (no unit).
+  measurement_id          note_id + KS.MEASUREMENT.NOTE_ECOG: deterministic,
+                          so the source note is recoverable as
+                          measurement_id - KS.MEASUREMENT.NOTE_ECOG.
+  type concept            32858 'NLP'.</p>
+<p>PRIVACY / PROVENANCE: no *_source_value carries note text, and value_source_value
+stays NULL. The note id is NOT written to a *_source_value column either:
+render-stc publishes one vocabulary source row per DISTINCT *_source_value, so
+a per-note id would mint one STC row per measurement (see sinus_cli_items_resultado).
+measurement_event_id, the proper CDM 5.4 link to the note, is INT32 in the
+installed omop_schemas and cannot hold the bigint note_id.</p>
+<p>INCREMENTAL: iterator note_date and checkpoint measurement_date are the same
+date; overwrite_lag = 30 days re-reads the last 30 days each run, so notes
+arriving late are kept (older late notes need --no-incremental). A
+--no-incremental reload is REQUIRED after STC changes.</p>
+<p>Unverified in production: the regex was checked on PostgreSQL 15 over string
+literals only (see the test notes), not over real notes.</p>
+<p><strong>Column mapping</strong></p>
+<table>
+<thead>
+<tr>
+<th>CDM column</th>
+<th>Source</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measurement_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>person_id</code></td>
+<td><code>note.person_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_date</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>measurement_type_concept_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>value_as_number</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>visit_occurrence_id</code></td>
+<td><code>note.visit_occurrence_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_datetime</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>measurement_source_value</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>measurement_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(anon_1.target_concept_id, NULL, anon_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>measurement_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(anon_1.target_concept_id, NULL, anon_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>measurement_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>unit_source_value</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>unit_concept_id</code></td>
+<td><code>source_to_concept_map.target_concept_id</code></td>
+<td>coalesce(anon_1.target_concept_id, NULL, anon_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>unit_concept_id</code></td>
+<td><code>source_to_concept_map.source_concept_id</code></td>
+<td>coalesce(anon_1.target_concept_id, NULL, anon_1.source_concept_id, 0)</td>
+</tr>
+<tr>
+<td><code>unit_source_concept_id</code></td>
+<td></td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cleaning">Cleaning</h2>
+<ul>
+<li><code>del_measurements_with_no_person</code> — Delete Measurement rows that reference a non-existent person.</li>
+<li><code>del_measurements_with_future_date</code> — Delete Measurement rows whose measurement date is in the future.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
