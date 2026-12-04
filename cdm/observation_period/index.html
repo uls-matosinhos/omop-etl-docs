@@ -1003,33 +1003,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../limitations/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Known limitations
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../releases/" class="md-nav__link">
         
   
@@ -1119,12 +1092,6 @@
 <h2 id="to_observation_period"><code>to_observation_period</code></h2>
 <p><strong>Reads:</strong> <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>omop_cdm_ohdsi.death</code></p>
 <p>Derive ObservationPeriod rows from VisitOccurrence data.</p>
-<p>Groups VISIT_OCCURRENCE by <code>person_id</code> and computes the earliest visit
-start date and latest visit end date to define a single observation period
-per person. The end date is then CLAMPED - see below.</p>
-<p>This is a simplified derivation; more advanced implementations may
-produce multiple observation periods per person when gaps in visit
-coverage exceed a configurable threshold.</p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>

@@ -992,33 +992,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../limitations/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Known limitations
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../releases/" class="md-nav__link">
         
   
@@ -1096,12 +1069,7 @@
 <h1 id="care_site">CARE_SITE</h1>
 <h2 id="sgd_sys_especialidades_to_care_site"><code>sgd_sys_especialidades_to_care_site</code></h2>
 <p><strong>Reads:</strong> <code>sgd.sys_especialidades</code>, <code>sgd.sys_novas_especialidades</code></p>
-<p>Transforms and maps data from Sclinico SysEspecialidades and
-SysNovasEspecialidades tables to the OMOP CDM CareSite table.</p>
-<p>This job joins specialty information from <code>SysEspecialidades</code> (e.g., specialty
-code, description) with <code>SysNovasEspecialidades</code> (which appears to map old
-specialty codes to new ones) to populate the fields of the <code>CareSite</code> table.
-Each specialty is treated as a care site.</p>
+<p>Transforms and maps data from Sclinico SysEspecialidades and SysNovasEspecialidades tables to the OMOP CDM CareSite table.</p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>

@@ -992,33 +992,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../limitations/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Known limitations
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../releases/" class="md-nav__link">
         
   
@@ -1097,20 +1070,6 @@
 <h2 id="to_condition_era"><code>to_condition_era</code></h2>
 <p><strong>Reads:</strong> <code>omop_cdm_ohdsi.condition_occurrence</code></p>
 <p>Derive ConditionEra rows by collapsing ConditionOccurrence records into continuous windows.</p>
-<p>Implements the standard OHDSI condition-era algorithm described at
-https://ohdsi.github.io/CommonDataModel/sqlScripts.html#Condition_Eras.</p>
-<p>The algorithm:</p>
-<ol>
-<li>Builds a base set of condition events from CONDITION_OCCURRENCE, defaulting
-   a missing <code>condition_end_date</code> to <code>condition_start_date + 1</code> day.</li>
-<li>Applies a 30-day persistence window – condition occurrences separated by
-   ≤ 30 days (end date padded by 30 days) are merged into a single era.</li>
-<li>Uses a sequence of CTEs (<code>e1</code>, <code>e2</code>, <code>e_subquery</code>,
-   <code>cteCondEndDates</code>, <code>cteConditionEnds</code>) to pair each start event with
-   its corresponding end event.</li>
-<li>Produces one output row per era containing <code>condition_era_start_date</code>,
-   <code>condition_era_end_date</code>, and <code>condition_occurrence_count</code>.</li>
-</ol>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>

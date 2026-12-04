@@ -1069,33 +1069,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../limitations/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Known limitations
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../releases/" class="md-nav__link">
         
   
@@ -1350,7 +1323,6 @@
 <h2 id="sgd_con_registadas_to_visit_occurrence"><code>sgd_con_registadas_to_visit_occurrence</code></h2>
 <p><strong>Reads:</strong> <code>sgd.con_registadas</code>, <code>sgd.con_registadas_altas</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p>Maps data from SGD ConRegistadas, ConRegistadasAltas, IdeHospitalar, SysNovasEspecialidades, SysProveniencias, and SysDestinos to the OMOP VISIT_OCCURRENCE table.</p>
-<p>This function focuses on medical consultations (ConRegistadas, ConRegistadasAltas), integrating data with hospital identifiers (IdeHospitalar), and maps it to the VISIT_OCCURRENCE table, focusing on medical consultations periods that are attributed to a specific specialty.</p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1451,7 +1423,6 @@
 <h2 id="sgd_hdi_sessoes_to_visit_occurrence"><code>sgd_hdi_sessoes_to_visit_occurrence</code></h2>
 <p><strong>Reads:</strong> <code>sgd.hdi_sessoes</code>, <code>sgd.hdi_admissoes</code>, <code>sgd.hdi_altas</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p>Transforms and maps data from SGD HdiSessoes, HdiAdmissoes, HdiAltas, IdeHospitalar, SysNovasEspecialidades, SysProveniencias, and SysDestinos to the OMOP VISIT_OCCURRENCE table.</p>
-<p>This function processes Day Hospital sessions (HdiSessoes, HdiAdmissoes, HdiAltas), hospital identifiers (IdeHospitalar), and additional details from SysNovasEspecialidades, SysProveniencias, and SysDestinos. It maps these to the VISIT_OCCURRENCE table, focusing on outpatient visits occurring in the context of Day Hospital.</p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1552,39 +1523,6 @@
 <h2 id="sgd_ide_rad_episodios_to_visit_occurrence"><code>sgd_ide_rad_episodios_to_visit_occurrence</code></h2>
 <p><strong>Reads:</strong> <code>sgd.ide_rad_episodios</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p>Maps STANDALONE radiology episodes from SGD IdeRadEpisodios to VISIT_OCCURRENCE.</p>
-<p>ONLY <code>cod_modulo = 'RAD'</code> rows become visits. Everything else in this table is
-a radiology act performed INSIDE another episode, and emitting it as a visit
-is what broke the CDM's primary key.</p>
-<p><code>IdeRadEpisodios</code> declares no key of its own - a row is identified by (patient,
-parent episode, parent module). The previous spelling took the module and the
-episode number straight off the row:</p>
-<pre><code>id_modulo = build_mapping(b.cod_modulo, COD_MODULO.KS_MAP)
-visit_occurrence_id = ORGANIZATION + id_modulo + b.num_episodio
-</code></pre>
-<p>For a row whose <code>cod_modulo</code> is URG/CON/INT/HDI/BLO that reconstructs THE
-PARENT VISIT'S id exactly, and writes a second, different visit under it. The
-keyspace itself is sound - module slots are 1e10 apart and the largest
-<code>num_episodio</code> is ~9.9e7, so nothing overflows - it was simply being addressed
-with another module's slot.</p>
-<p>Measured at ULSEDV 2026-07-28. This job alone was smeared across six module
-slots (1,2,3,4,5,7) and accounted for 5,575,624 of the 5,575,625 ids shared by
-two jobs - every collision in the CDM but one:</p>
-<pre><code>con x rad 2,481,172 | rad x urg 2,312,489 | hdi x rad 556,696
-rad x int   223,090 | blo x rad     2,177
-</code></pre>
-<p>Downstream that made <code>cost</code> unattributable: <code>cost_event_id</code> is a
-<code>visit_occurrence_id</code>, so a price named ~7 admissions at once and the study's
-index-admission cost was drawn arbitrarily (see ulsedv-mrn-lvl-planner#34).</p>
-<p>NOT MODELLED AS <code>visit_detail</code> - and this is a deliberate stop, not an
-oversight. The parent link is the one thing this table computes correctly, so
-a <code>visit_detail</code> row is tempting. But <code>visit_detail</code> needs its OWN unique key
-and the source cannot supply one: <code>num_aviso</code> is 108,039 distinct across 5.9M
-rows with 5.8M NULLs, and the fullest natural key (num_sequencial,
-num_episodio, cod_modulo, dta_episodio, cod_especialidade) still resolves only
-5,899,565 of 5,925,951 rows - ~26,000 are indistinguishable on every column
-that matters. Minting a surrogate would invent an identity the source does not
-have. Tracked as a follow-up; the non-RAD acts remain reachable in
-<code>sgd.ide_rad_episodios</code>.</p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1670,7 +1608,6 @@ have. Tracked as a follow-up; the non-RAD acts remain reachable in
 <h2 id="sgd_int_altas_hospital_to_visit_occurrence"><code>sgd_int_altas_hospital_to_visit_occurrence</code></h2>
 <p><strong>Reads:</strong> <code>sgd.int_admissoes</code>, <code>sgd.int_altas_hospital</code>, <code>sgd.ide_hospitalar</code>, <code>sgd.int_transferencias</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p>Maps data from SGD IntAdmissoes, IntAltasHospital, and IdeHospitalar to the OMOP VISIT_OCCURRENCE table.</p>
-<p>This function integrates inpatient admissions and discharges data (IntAdmissoes, IntAltasHospital) and hospital identifiers (IdeHospitalar). It maps these to the VISIT_OCCURRENCE table, focusing on inpatient visits. Each episode (int_episodio) produces exactly one visit occurrence record. The specialty is taken from the first transfer of the episode (lowest num_transferencia).</p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1771,7 +1708,6 @@ have. Tracked as a follow-up; the non-RAD acts remain reachable in
 <h2 id="sgd_urg_altas_to_visit_occurrence"><code>sgd_urg_altas_to_visit_occurrence</code></h2>
 <p><strong>Reads:</strong> <code>sgd.urg_admissoes</code>, <code>sgd.urg_altas</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p>Transforms and maps data from SGD UrgAdmissoes, UrgAltas, IdeHospitalar, SysNovasEspecialidades, SysProveniencias, and SysDestinos to the OMOP VISIT_OCCURRENCE table.</p>
-<p>This function integrates urgent care admission and discharge data (UrgAdmissoes, UrgAltas), hospital identifiers (IdeHospitalar), and additional details from SysNovasEspecialidades, SysProveniencias, and SysDestinos. It maps these to the VISIT_OCCURRENCE table, focusing on urgent care visits.</p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>

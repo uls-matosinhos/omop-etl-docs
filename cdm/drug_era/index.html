@@ -992,33 +992,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../limitations/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Known limitations
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../releases/" class="md-nav__link">
         
   
@@ -1097,20 +1070,6 @@
 <h2 id="to_drug_era"><code>to_drug_era</code></h2>
 <p><strong>Reads:</strong> <code>omop_cdm_ohdsi.drug_exposure</code></p>
 <p>Derive DrugEra rows by collapsing raw DrugExposure records into continuous windows.</p>
-<p>Implements the standard OHDSI drug-era algorithm described at
-https://ohdsi.github.io/CommonDataModel/sqlScripts.html#Drug_Eras.</p>
-<p>The algorithm:</p>
-<ol>
-<li>Resolves each drug exposure to its RxNorm <strong>ingredient</strong> concept via
-   CONCEPT_ANCESTOR, filtering to <code>vocabulary_id = 'RxNorm'</code> and
-   <code>concept_class_id = 'Ingredient'</code>.</li>
-<li>Imputes a missing <code>drug_exposure_end_date</code> from <code>days_supply</code> or, if
-   that is also absent, defaults to start date + 1 day.</li>
-<li>Applies a 30-day persistence window – exposures separated by ≤ 30 days
-   are merged into a single era.</li>
-<li>Calculates <code>gap_days</code> (total days within the era not covered by any
-   individual exposure) and <code>drug_exposure_count</code> for each final era.</li>
-</ol>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
