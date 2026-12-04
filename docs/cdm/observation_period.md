@@ -6,14 +6,6 @@
 
 Derive ObservationPeriod rows from VisitOccurrence data.
 
-Groups VISIT_OCCURRENCE by ``person_id`` and computes the earliest visit
-start date and latest visit end date to define a single observation period
-per person. The end date is then CLAMPED - see below.
-
-This is a simplified derivation; more advanced implementations may
-produce multiple observation periods per person when gaps in visit
-coverage exceed a configurable threshold.
-
 **Column mapping**
 
 | CDM column | Source | Note |

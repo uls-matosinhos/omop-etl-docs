@@ -6,8 +6,6 @@
 
 Maps data from SGD IntTransferencias to the OMOP VISIT_DETAIL table.
 
-Each transfer record (IntTransferencias) within an inpatient episode produces one visit detail row, capturing the ward/specialty segment of the stay. The parent VISIT_OCCURRENCE_ID is derived from the episode (int_episodio) and links back to the record produced by sgd_int_altas_hospital_to_visit_occurrence.
-
 **Column mapping**
 
 | CDM column | Source | Note |

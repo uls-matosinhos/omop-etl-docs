@@ -4,13 +4,7 @@
 
 **Reads:** `sgd.sys_especialidades`, `sgd.sys_novas_especialidades`
 
-Transforms and maps data from Sclinico SysEspecialidades and
-SysNovasEspecialidades tables to the OMOP CDM CareSite table.
-
-This job joins specialty information from `SysEspecialidades` (e.g., specialty
-code, description) with `SysNovasEspecialidades` (which appears to map old
-specialty codes to new ones) to populate the fields of the `CareSite` table.
-Each specialty is treated as a care site.
+Transforms and maps data from Sclinico SysEspecialidades and SysNovasEspecialidades tables to the OMOP CDM CareSite table.
 
 **Column mapping**
 

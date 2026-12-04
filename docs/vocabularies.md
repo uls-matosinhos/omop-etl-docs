@@ -18,7 +18,7 @@ systems: e.g. laboratory tests, local drug codes, consultation types) are handle
    `concept_id` ≥ 2 000 000 000) in a site vocabulary, so the original code is
    kept and traceable.
 2. Local codes are mapped to standard concepts through
-   `SOURCE_TO_CONCEPT_MAP`, loaded from a curated mapping release (v5, 72,708 source codes) maintained by the ETL team
+   `SOURCE_TO_CONCEPT_MAP`, built from mapping sheets curated by the ETL team
    together with ULSM clinicians and published as a versioned site vocabulary
    release.
 3. Each clinical job resolves its `*_concept_id` from that map; codes without a

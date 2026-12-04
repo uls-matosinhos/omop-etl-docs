@@ -80,7 +80,7 @@ for t in clinical:
         srcs = src_list(j)
         if srcs:
             p += ["**Reads:** " + ", ".join(f"`{s}`" for s in srcs), ""]
-        d = clean_doc(j.get("docstring"))
+        d = clean_doc(j.get("docstring")).split("\n\n")[0].replace("\n", " ").strip()
         if d:
             p += [d, ""]
         ct = col_table(j)

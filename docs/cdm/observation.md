@@ -4,31 +4,7 @@
 
 **Reads:** `omop_cdm_ohdsi.note`
 
-ECOG performance status grade (0-4) mined from free-text clinical notes, as a
-pre-coordinated OBSERVATION (OHDSI proposal, issue #651): the grade is the
-observation concept itself and there is NO value (value_as_concept_id and
-value_as_number stay NULL).
-
-Companion of note_ecog_to_measurement: one row here and one there per accepted
-mention, same regex hit, same person / date / visit. RUN ORDER: after every
-*_to_note job. See sclinico_to_omop_falcon.com.ecog for what is accepted/rejected.
-
-Fields:
-  observation_concept_id  ONLY through the STC, one semantic key per grade
-                          (each grade is a different concept):
-                          'escala:grau/ecog:<0-4>/observation' -> SNOMED
-                          'ECOG performance status - grade <n>'
-                          (see docs/jobs.md for the five rows and ids).
-                          No STC row -> 0.
-  observation_id          note_id + KS.OBSERVATION.NOTE_ECOG: deterministic and
-                          1:1 with the note.
-  type concept            32858 'NLP'.
-
-PRIVACY: observation_source_value is the fixed semantic key, never note text;
-value_source_value is not written (NULL).
-
-INCREMENTAL: same as note_ecog_to_measurement (note_date / observation_date,
-overwrite_lag 30 days). A --no-incremental reload is REQUIRED after STC changes.
+ECOG performance status grade (0-4) mined from free-text clinical notes, as a pre-coordinated OBSERVATION (OHDSI proposal, issue #651): the grade is the observation concept itself and there is NO value (value_as_concept_id and value_as_number stay NULL).
 
 **Column mapping**
 

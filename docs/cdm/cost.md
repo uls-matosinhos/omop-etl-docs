@@ -4,28 +4,7 @@
 
 **Reads:** `sgd.urg_admissoes`, `sgd.urg_altas`, `acss.acss_tariff`
 
-Price one emergency-room episode from the ACSS tariff line in force on the
-admission date. Emits one `cost` row per episode.
-
-Joins:
-  - `ad` -> `al` on `urg_episodio` (admission + discharge of the same episode);
-  - `(ad, al)` -> `t` on `line_type = 'emergency'` and
-    `subtype = cast(al.cod_tipo_urgencia, String)` (the urgency type - the
-    ACSS emergency tariff is set per service type, e.g. polivalente /
-    medico-cirurgica / basica), with the Portaria's
-    `[effective_from, effective_to)` covering `ad.dta_admissao`.
-
-  total_cost = t.amount
-
-Subtype convention (see issue #7): the emergency tariff `subtype` is the
-string form of `UrgAltas.cod_tipo_urgencia`. The tariff seeds for emergency
-are not yet transcribed, so in production this job emits zero rows until
-`acss_tariff.yaml` is populated with `line_type='emergency'` rows under that
-convention; the logic is unit-tested against mock tariff rows.
-
-Provenance: `cost_type_concept_id` = `PROVENANCE.TYPE_CONCEPT_ID` (the tariff
-tier; the `tariff` label is not storable on CDM 5.4 `Cost`). Currency: EUR.
-No DRG (`drg_source_value` left null - emergency is not GDH-grouped).
+Price one emergency-room episode from the ACSS tariff line in force on the admission date. Emits one `cost` row per episode.
 
 **Column mapping**
 
@@ -42,27 +21,7 @@ No DRG (`drg_source_value` left null - emergency is not GDH-grouped).
 
 **Reads:** `sgd.con_registadas`, `acss.acss_tariff`
 
-Price one outpatient consultation from the ACSS tariff line in force on the
-consultation date. Emits one `cost` row per registered consultation.
-
-Joins:
-  - `c` -> `t` on `line_type = 'consultation'` and `subtype = c.tip_consulta`
-    (primeira / subsequente), with the Portaria's
-    `[effective_from, effective_to)` covering `c.dta_realizacao`.
-
-  total_cost = t.amount
-
-Subtype convention (see issue #7): the consultation tariff `subtype` is
-`ConRegistadas.tip_consulta` (the first-vs-subsequent code). The tariff seeds
-for consultation are not yet transcribed, so in production this job emits zero
-rows until `acss_tariff.yaml` is populated with `line_type='consultation'`
-rows under that convention; the logic is unit-tested against mock tariff rows.
-
-Only realised consultations are costed (`dta_realizacao` non-null) - scheduled
-but unrealised rows are skipped.
-
-Provenance: `cost_type_concept_id` = `PROVENANCE.TYPE_CONCEPT_ID` (tariff
-tier). Currency: EUR. No DRG.
+Price one outpatient consultation from the ACSS tariff line in force on the consultation date. Emits one `cost` row per registered consultation.
 
 **Column mapping**
 
@@ -79,31 +38,7 @@ tier). Currency: EUR. No DRG.
 
 **Reads:** `acss.gdh_episode`, `acss.acss_gdh_weight`, `acss.acss_base_price`
 
-Price one inpatient `gdh_episode` under the Portaria in force on its
-discharge date. Emits one `cost` row per episode.
-
-Joins:
-  - `e` -> `w` on (drg_system, gdh_code, severity, setting='INT') with the
-    Portaria's `[effective_from, effective_to)` covering `dta_alta`;
-  - `w` -> `b` on `portaria_ref` (one base price per Portaria - NATIONAL
-    financing group for post-2017 Portarias).
-
-Formula (matches the published Portaria 254/2018 in-range row):
-  total_cost = relative_weight * base_price
-             + max(0, los_days - outlier_upper_days) * diaria_eur
-
-This is the high-outlier ("limiar superior") per-diem rule; in-range
-episodes price exactly at weight * base. The short-stay ("limiar inferior")
-and extreme-outlier ("limiar maximo") cases are not yet modelled - they
-surface in the cost row as `cost_source_value = 'gdh:short_stay'` /
-`'gdh:extreme_outlier'` (the type concept stays `gdh`) so downstream studies
-can stratify and re-price if needed.
-
-Provenance: `cost_type_concept_id` = `PROVENANCE.TYPE_CONCEPT_ID`, the
-`cost_source_value` carries the tier label plus the portaria_ref so the
-Portaria version is recoverable per row.
-
-Currency: EUR (`currency_concept_id = 44818568`).
+Price one inpatient `gdh_episode` under the Portaria in force on its discharge date. Emits one `cost` row per episode.
 
 **Column mapping**
 
@@ -127,33 +62,7 @@ Currency: EUR (`currency_concept_id = 44818568`).
 
 **Reads:** `acss.gdh_episode`, `acss.acss_gdh_weight`, `acss.acss_base_price`
 
-Price one ambulatory-surgery `gdh_episode` under the Portaria in force on its
-date. Emits one `cost` row per episode.
-
-Joins:
-  - `e` -> `w` on (drg_system, gdh_code, severity, setting='AMB') with the
-    Portaria's `[effective_from, effective_to)` covering `dta_alta`;
-  - `w` -> `b` on `portaria_ref` (NATIONAL financing group).
-
-Formula:
-  total_cost = relative_weight * base_price
-
-There is no outlier per-diem for ambulatory surgery: `diaria_eur` is null on
-AMB weight rows and a day-case has no length of stay. The published
-ambulatory price `price_sigic_eur` equals `relative_weight * base_price`
-(e.g. 1.2275 * 2285 = 2804.84 for Portaria 254/2018), so this reproduces the
-official AMB figure.
-
-This is the GDH/AMB (surgical) tier. Medical day-hospital and dialysis are
-tariff-priced and out of scope until the tariff Portaria is seeded (issue #7);
-those episodes are not materialised by `sgd_hdi_altas_to_gdh_episode`, so they
-never reach this job.
-
-Provenance: `cost_type_concept_id` = `PROVENANCE.TYPE_CONCEPT_ID`. Currency:
-EUR (`currency_concept_id = 44818568`). OMOP CDM 5.4 `Cost` has no
-`cost_source_value`, so the tier label / portaria_ref are not stored on the
-row (recoverable from the contemporaneous `acss_gdh_weight` row), matching the
-inpatient job.
+Price one ambulatory-surgery `gdh_episode` under the Portaria in force on its date. Emits one `cost` row per episode.
 
 **Column mapping**
 

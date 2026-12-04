@@ -6,22 +6,6 @@
 
 Maps SClínico patient data to the OMOP CDM Person table.
 
-This job combines patient demographic and identification information from two
-SClínico tables: `IdeHospitalar` (aliased as `p`) and `IdeIdentificacao`
-(aliased as `t`). These tables are joined on the `num_sequencial` column.
-
-A `Person` record is created for each patient who has a non-null
-`num_ident_regional`, which serves as the `person_id` and
-`person_source_value` in the target table.
-
-Key field mappings are as follows:
-- `person_id`: from `p.num_ident_regional`
-- `birth_datetime`: from `t.dta_nascimento` (also extracted for year, month, and day of birth)
-- `gender_source_value`: from `t.sexo`
-- `person_source_value`: from `p.num_ident_regional`
-- `race_concept_id` and `ethnicity_concept_id` are defaulted to 0.
-- `location_id` is set to NULL.
-
 **Column mapping**
 
 | CDM column | Source | Note |
@@ -47,22 +31,6 @@ Key field mappings are as follows:
 **Reads:** `sinus.car_cartao_ut`, `sinus.idu_ident_ut`
 
 Maps patient data from the SClínico SINUS module to the OMOP CDM Person table.
-
-This job combines patient demographic and identification information from two
-SClínico SINUS tables: `CarCartaoUt` (aliased as `t`) and `IduIdentUt`
-(aliased as `p`). These tables are joined on the `nics` column.
-
-A `Person` record is created for each patient who has a non-null `nir`
-(Número de Identificação Regional), which serves as the `person_id` and
-`person_source_value` in the target table.
-
-Key field mappings are as follows:
-- `person_id`: from `t.nir`
-- `birth_datetime`: from `p.dta_nasc` (also extracted for year, month, and day of birth)
-- `gender_source_value`: from `p.sexo`
-- `person_source_value`: from `t.nir`
-- `race_concept_id` and `ethnicity_concept_id` are defaulted to 0.
-- `location_id` is set to NULL.
 
 **Column mapping**
 

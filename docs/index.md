@@ -10,7 +10,7 @@ and which vocabularies are used. It describes the ETL logic only; it contains no
 patient data and no record counts.
 
 !!! note "Version"
-    Generated on 2026-12-04 from the ETL definition in lakehouse `v26.7.0-rc.37` (pipeline `omop_cdm_ohdsi`), the version that built the December 2026 release.
+    Lakehouse `v26.7.0-rc.37` (pipeline `omop_cdm_ohdsi`), 2026-12-04.
 
 ## Scope of the database
 
@@ -48,5 +48,4 @@ The ETL runs as a set of declarative jobs on the ULSM data lakehouse:
 - [Derived tables and cleaning](cleaning.md)
 - [Local vocabulary jobs](vocabulary-jobs.md)
 - [Vocabularies](vocabularies.md)
-- [Known limitations](limitations.md)
 - [Releases](releases.md)
