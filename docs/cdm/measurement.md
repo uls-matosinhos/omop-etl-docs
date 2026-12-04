@@ -2,65 +2,65 @@
 
 ## `sinus_cli_items_resultado_to_measurement`
 
-**Reads:** `sinus.cli_items_resultado`, `sinus.mcdt_res_detalhe`, `sinus.car_cartao_ut`, `omop_cdm_ohdsi.visit_occurrence`
+**Reads:** `sinus.cli_items_resultado`, `sinus.mcdt_res_detalhe`, `sinus.car_cartao_ut`, `omop_cdm_ohdsi.visit_occurrence`, `omop_cdm_ohdsi.person`
 
 **Column mapping**
 
 | CDM column | Source | Note |
 |---|---|---|
 | `measurement_id` | `sinus.cli_items_resultado.cli_item_resultado_id` |  |
-| `person_id` | `sinus.car_cartao_ut.nir` |  |
+| `person_id` | `person.person_id` |  |
 | `measurement_date` | `sinus.cli_items_resultado.data_registo` |  |
 | `measurement_type_concept_id` |  | constant / default |
 | `operator_concept_id` |  | constant / default |
 | `value_as_number` | `sinus.cli_items_resultado.resultado` |  |
-| `visit_occurrence_id` |  | constant / default |
+| `visit_occurrence_id` | `visit_occurrence.visit_occurrence_id` |  |
 | `measurement_datetime` | `sinus.cli_items_resultado.data_registo` |  |
 | `measurement_source_value` | `sinus.cli_items_resultado.outro_mcdt` |  |
 | `measurement_source_value` | `sinus.cli_items_resultado.item_mcdt_id` |  |
 | `measurement_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `measurement_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
-| `measurement_source_concept_id` |  | 0 |
+| `measurement_source_concept_id` | `concept.concept_id` | coalesce(concept_1.concept_id, 0) |
 | `unit_source_value` | `sinus.cli_items_resultado.item_mcdt_id` |  |
 | `unit_source_value` | `sinus.cli_items_resultado.unidade` |  |
 | `unit_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `unit_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
-| `unit_source_concept_id` |  | 0 |
+| `unit_source_concept_id` | `concept.concept_id` | coalesce(concept_1.concept_id, 0) |
 | `value_source_value` |  | constant / default |
 | `value_as_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `value_as_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 
 ## `sinus_cli_prog_registo_to_measurement`
 
-**Reads:** `sinus.cli_prog_registo`, `sinus.car_cartao_ut`, `omop_cdm_ohdsi.visit_occurrence`
+**Reads:** `sinus.cli_prog_registo`, `sinus.car_cartao_ut`, `omop_cdm_ohdsi.visit_occurrence`, `omop_cdm_ohdsi.person`
 
 **Column mapping**
 
 | CDM column | Source | Note |
 |---|---|---|
 | `measurement_id` | `sinus.cli_prog_registo.prog_registo_id` |  |
-| `person_id` | `sinus.car_cartao_ut.nir` |  |
+| `person_id` | `person.person_id` |  |
 | `measurement_date` | `sinus.cli_prog_registo.data_registo` |  |
 | `measurement_type_concept_id` |  | constant / default |
 | `operator_concept_id` |  | constant / default |
 | `value_as_number` | `sinus.cli_prog_registo.valor` |  |
-| `visit_occurrence_id` | `sinus.cli_prog_registo.episodio` |  |
+| `visit_occurrence_id` | `visit_occurrence.visit_occurrence_id` |  |
 | `measurement_datetime` | `sinus.cli_prog_registo.data_registo` |  |
 | `measurement_source_value` | `sinus.cli_prog_registo.tipo_dado_id` |  |
 | `measurement_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `measurement_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
-| `measurement_source_concept_id` |  | 0 |
+| `measurement_source_concept_id` | `concept.concept_id` | coalesce(concept_1.concept_id, 0) |
 | `unit_source_value` |  | constant / default |
 | `unit_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `unit_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
-| `unit_source_concept_id` |  | 0 |
+| `unit_source_concept_id` | `concept.concept_id` | coalesce(concept_1.concept_id, 0) |
 | `value_source_value` |  | constant / default |
 | `value_as_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `value_as_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 
 ## `sgd_sys_diagnosticos_doente_metastasis_to_measurement`
 
-**Reads:** `sgd.sys_diagnosticos_doente`, `sgd.ide_hospitalar`, `omop_cdm_ohdsi.visit_occurrence`
+**Reads:** `sgd.sys_diagnosticos_doente`, `sgd.ide_hospitalar`, `omop_cdm_ohdsi.visit_occurrence`, `omop_cdm_ohdsi.person`
 
 Metastasis as a MEASUREMENT (OHDSI OnRamp / Oncology 'Cancer Modifier').
 
@@ -93,8 +93,9 @@ Fields:
                           Needed because the condition job drops C78/C79 rows
                           whatever their date: skipping the undated ones here
                           would lose them from every table. No dta_registo AND
-                          no loaded visit => no date => row skipped (the only
-                          remaining loss). RUN ORDER: after the visit jobs.
+                          no loaded visit => no date => row skipped, as is a
+                          date outside [REF_START_DATE, now()] (DARWIN r22).
+                          RUN ORDER: after the visit jobs.
   value_as_concept_id     9191 'Positive', always.
   type concept            32817 'EHR' (verified). The repo default 32838 is
                           'EHR prescription', wrong for a diagnosis, so not reused.
@@ -127,12 +128,11 @@ also REQUIRED after STC changes: measurement_concept_id is fixed at load time.
 | CDM column | Source | Note |
 |---|---|---|
 | `measurement_id` | `sgd.sys_diagnosticos_doente.x_id` |  |
-| `person_id` |  | constant / default |
+| `person_id` | `person.person_id` |  |
 | `measurement_date` | `sgd.sys_diagnosticos_doente.dta_registo` |  |
 | `measurement_datetime` | `sgd.sys_diagnosticos_doente.dta_registo` |  |
 | `measurement_type_concept_id` |  | constant / default |
-| `visit_occurrence_id` | `sgd.sys_diagnosticos_doente.num_episodio` |  |
-| `visit_occurrence_id` | `sgd.sys_diagnosticos_doente.cod_modulo` |  |
+| `visit_occurrence_id` |  | constant / default |
 | `measurement_source_value` |  | constant / default |
 | `measurement_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(anon_1.target_concept_id, NULL, anon_1.source_concept_id, 0) |
 | `measurement_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(anon_1.target_concept_id, NULL, anon_1.source_concept_id, 0) |
@@ -149,24 +149,77 @@ also REQUIRED after STC changes: measurement_concept_id is fixed at load time.
 
 **Reads:** `clinidata_sbe.dtresultado`, `clinidata_sbe.dtanalextra`, `clinidata_sbe.dtanalise`, `clinidata_sbe.dtdoente`, `clinidata_sbe.dtcartao`, `clinidata_sbe.tbarubver`, `sgd.ide_hospitalar`, `omop_cdm_ohdsi.person`, `omop_cdm_ohdsi.visit_occurrence`
 
+One Measurement per `clinidata.dtresultado` row - one analyte result.
+
+GRAIN. The spine is `t` (dtresultado), one row per result line. Everything
+upstream of it is walked purely to reach the person and the visit:
+`e` (dtanalextra, one row per analysis-line `navn`) carries the realisation
+date and is also the SOURCE OF measurement_id (`ks + e.navn`); `a`
+(dtanalise, one row per `na`) and `d` (dtdoente, one row per `nid`) carry the
+episode; `c` (dtcartao) and `h` (sgd.ide_hospitalar) resolve the patient to a
+`person_id`. `r` (tbarubver) contributes exactly ONE column, `unidt`, the
+unit of the rubric.
+
+Because measurement_id is derived from `e.navn` alone, ANY join below that is
+not one-to-one against the spine duplicates measurement_id - it does not just
+add rows, it breaks MEASUREMENT's primary key.
+
+TBARUBVER IS NOT KEYED BY `num` (#36). `tbarubver` is one row per rubric
+VERSION: `num` is indexed but NOT unique, and `(num, versao)` is the real
+grain. Joining `t.vrubrica == r.num` therefore multiplied every result by the
+number of versions its rubric has. Measured at ULS Matosinhos in the DARWIN
+EU DQD run of 2026-11-04: MEASUREMENT.MEASUREMENT_ID failed `isPrimaryKey`
+with 177,121,892 violating rows, 66.6% of all 266,072,014 measurement rows.
+The fan-out bought nothing - it multiplied rows to pick up one unit column.
+
+`r_unit` below collapses tbarubver to one row per `num` BEFORE the join, so
+the join cannot fan out by construction: rows are ranked within each `num` by
+descending `versao` and the join keeps `rn == 1`. The `unidt` tie-break only
+bites if the source ever carries two rows for one `(num, versao)`, which the
+grain says it must not; it is there so the pick is deterministic even then.
+
+WHY LATEST-VERSION AND NOT A `having count(distinct ...) == 1` GUARD. The
+sibling sinus job uses that guard for its STC lookups, where it is right:
+those are OUTER joins, so "conflicting targets resolve to nothing" costs a
+NULL concept_id and nothing else. This join is INNER and sits on the spine -
+resolving to nothing would DROP the measurement entirely. Any rubric whose
+unit ever changed between versions would lose every one of its results, and
+a unit change across versions is precisely what re-versioning a rubric is
+for; how many rubrics that affects has NOT been measured. Trading a duplicate
+row for a deleted clinical result is not a trade worth making unmeasured.
+Latest-version always yields a row and always yields the same row for the
+same input.
+
+KNOWN LIMITATION. The correct unit for a result is the unit of the version
+IN FORCE WHEN THE RESULT WAS PRODUCED. Neither rule gives that: dtresultado
+carries `vrubrica` (the rubric `num`) but no version reference, and
+tbarubver's `datacriacao` dates the VERSION ROW, not the validity window, so
+there is no key on which to join a result to its contemporaneous version.
+Latest-version is therefore an approximation, and it is WRONG for any
+historical result whose rubric has since been re-versioned with a different
+unit. How many results that is has NOT been measured. It is chosen because it
+is deterministic and loses no rows, not because it is right; fixing it
+properly needs a version reference on the result (or a validity interval on
+tbarubver) that the source does not expose today.
+
 **Column mapping**
 
 | CDM column | Source | Note |
 |---|---|---|
-| `measurement_id` | `clinidata_sbe.dtanalextra.navn` |  |
+| `measurement_id` | `clinidata_sbe.dtresultado.vrubrica` |  |
+| `measurement_id` | `clinidata_sbe.dtresultado.navn` |  |
 | `person_id` | `person.person_id` |  |
 | `measurement_date` | `clinidata_sbe.dtanalextra.datarealizacao` |  |
+| `measurement_type_concept_id` |  | constant / default |
 | `operator_concept_id` |  | constant / default |
 | `value_as_number` | `clinidata_sbe.dtresultado.resultado` |  |
-| `visit_occurrence_id` | `clinidata_sbe.dtdoente.numepisodio` |  |
-| `visit_occurrence_id` | `clinidata_sbe.dtdoente.modulo` |  |
+| `visit_occurrence_id` | `visit_occurrence.visit_occurrence_id` |  |
 | `measurement_datetime` | `clinidata_sbe.dtanalextra.datarealizacao` |  |
-| `measurement_type_concept_id` |  | 0 |
 | `measurement_source_value` | `clinidata_sbe.dtresultado.vrubrica` |  |
 | `measurement_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `measurement_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `measurement_source_concept_id` |  | 0 |
-| `unit_source_value` | `clinidata_sbe.tbarubver.unidt` |  |
+| `unit_source_value` |  | constant / default |
 | `unit_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `unit_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `unit_source_concept_id` |  | 0 |
@@ -176,7 +229,7 @@ also REQUIRED after STC changes: measurement_concept_id is fixed at load time.
 
 ## `clinidata_new_dtw_test_result_to_measurement`
 
-**Reads:** `clinidata.dtw_test_result`, `clinidata.dtw_exam_result`, `clinidata.dtw_episode_exam`, `clinidata.dtw_episode`, `clinidata.dtw_patient_institution`, `clinidata.dtv_ext_patient_episode`, `clinidata.tbw_ext_patient_episode_type`, `clinidata.tbw_ex_version_comp`, `clinidata.tbw_ex_unit`, `clinidata.dtw_test_result_micro`, `sgd.ide_hospitalar`, `omop_cdm_ohdsi.person`
+**Reads:** `clinidata.dtw_test_result`, `clinidata.dtw_exam_result`, `clinidata.dtw_episode_exam`, `clinidata.dtw_episode`, `clinidata.dtw_patient_institution`, `clinidata.dtv_ext_patient_episode`, `clinidata.tbw_ext_patient_episode_type`, `clinidata.tbw_ex_version_comp`, `clinidata.tbw_ex_unit`, `clinidata.dtw_test_result_micro`, `sgd.ide_hospitalar`, `omop_cdm_ohdsi.person`, `omop_cdm_ohdsi.visit_occurrence`
 
 Map native MaxData lab results (``dtw_test_result`` and its join graph) to
 OMOP MEASUREMENT, for sites that carry no ``clinidatares``/``clinidatares_2``
@@ -218,7 +271,7 @@ that have no equivalent bridge columns.
 | :---                     | :---                                      | :--- |
 | measurement_id           | ks + dtw_test_result.id                   | see (b) |
 | person_id                | IdeHospitalar.num_ident_regional          | joined on numprocesso |
-| visit_occurrence_id      | modulo + numepisodio                      | standard SClinico visit formula |
+| visit_occurrence_id      | cdm.visit_occurrence.visit_occurrence_id  | key minted as modulo + numepisodio, then RESOLVED against VISIT_OCCURRENCE; NULL where no such visit exists, see (j) |
 | measurement_date         | COALESCE(collection_date, processing_start_date, dtw_episode.start_date) | see (i) |
 | operator_concept_id      | parsed from normal_value's censoring prefix | see (d), shared helper |
 | value_as_number          | dtw_test_result.normal_value (numeric coercion) | see (d) |
@@ -243,11 +296,75 @@ dtw_test_result (tr)
   -> dtw_test_result_micro (micro), OUTER, anti-joined  micro.test_result_id = tr.id
   -> IdeHospitalar (h), DEDUPED first (see (g))  safe_bigint(pi.ext_patient_code) = h_dedup.num_processo
   -> cdm.Person (p)                  p.person_id = h_dedup.num_ident_regional
+  -> cdm.VisitOccurrence (v), OUTER  KS.ORGANIZATION + build_mapping(pet.code, COD_MODULO.KS_MAP) + safe_bigint(dep.ext_patient_episode_code) = v.visit_occurrence_id
 ```
 Every join above is INNER except ``unit`` (``traditional_unity_id`` is
-nullable - a rubric with no configured unit still keeps its result) and
-``micro`` (existence-only anti-join, see below). All INNER joins therefore
-drop a source row with no match.
+nullable - a rubric with no configured unit still keeps its result),
+``micro`` (existence-only anti-join, see below) and ``v`` (see (j) - the
+measurement is kept and its visit FK goes NULL when no visit matches). All
+INNER joins therefore drop a source row with no match.
+
+(j) VISIT_OCCURRENCE IS NOT POPULATED BY THIS REPO. The visit rows come from
+the sclinico ETL's pipeline. Two consequences a DBA must weigh:
+
+- RUN ORDER. This pipeline should run AFTER the sclinico visit jobs, but
+  for THIS job running early is SELF-CORRECTING, not permanent. It is
+  declared with a bare ``@omop_job`` - no ``iterator``, no ``checkpoint`` -
+  so it is a FULL RELOAD: lypto's executor deletes every row carrying this
+  job's ``x_job`` (``DELETE ... WHERE x_job = <job name>``, NOT scoped to
+  the previous run) and re-inserts from scratch, re-evaluating the ``v``
+  outer join each time. A visit that arrives late is therefore picked up on
+  the first run of this job that FOLLOWS the sclinico visit load. lypto's
+  job DAG orders jobs within one PIPELINE, across packages - it would order
+  these too if both job lists were included in one, as
+  sclinico-to-omop-to-falcon's ``pipelines.yaml`` does for three packages.
+  This repo's ``etc/pipelines.yaml`` includes only this package's
+  ``etc/jobs.yaml``, so the sclinico visit jobs are not in its DAG at all.
+  The ordering is therefore operational, not guaranteed - a configuration
+  fact, not a limit of lypto. Given it, no backfill and no intervention are
+  needed.
+
+  (Verified in lypto ``executor/executor.py``, the branch guarded by
+  ``if (not job.iterator or not effective_incremental) and
+  Table.COLUMN_JOB in dst_table.c``, against the lypto resolved into this
+  repo's venv. ``Table.COLUMN_JOB`` is ``x_job``, which
+  ``omop_schemas.cdm.Measurement`` carries, so the branch is live here. Not
+  checked against a running CDM.)
+
+  DO NOT GENERALISE THIS TO THE REST OF THE FLEET. An INCREMENTAL job
+  self-heals only inside its ``overwrite_lag`` window, and NOT AT ALL
+  without one: the executor's delete is ``ck_col > last_checkpoint``, so a
+  row already at or below the checkpoint is never rewritten and its NULL is
+  permanent until a ``--no-incremental`` reload. Of the 16 jobs in
+  sclinico-to-omop-to-falcon#8, which applied this same FK resolution
+  there, 14 are incremental with no lag, and 13 of those null the column
+  rather than dropping the row, so all 13 are exposed - see
+  mtg-research/sclinico-to-omop-to-falcon#9. Adding an
+  ``iterator``/``checkpoint`` to THIS job would put it in that class too;
+  do not, without an ``overwrite_lag`` or a backfill plan for the visit FK.
+
+  The ordering precondition itself predates this change and is harsher on
+  another axis: the job INNER joins ``cdm.Person`` from the same
+  externally-loaded spine, where running early does not null a column, it
+  DROPS THE ROW - which the full reload also repairs on the next run.
+
+- DBA MUST CONFIRM: does ``tbw_ext_patient_episode_type.code`` actually
+  carry SClinico MODULE codes? ``COD_MODULO.KS_MAP`` defines a ``LAB`` slot
+  (60000000000), but NO job in the fleet emits a VISIT_OCCURRENCE row in the
+  LAB band - the visit jobs mint only URG, CON, INT, HDI, RAD, BLO and SAM.
+  So if lab episodes carry ``code = 'LAB'`` (or any value absent from
+  KS_MAP, which ``build_mapping`` turns into NULL), EVERY row from this job
+  gets a NULL visit FK. THAT SPECIFIC OUTCOME is not caused by the
+  resolution added here - before it, those same rows carried a key pointing
+  at a visit that never existed, which the DQD flagged as isForeignKey. The
+  outer join can only ever write a SUBSET of what the minted key wrote,
+  intersected with the visit PKs that actually exist, so it cannot remove a
+  reference that resolved: a key pointing at no row was never a usable link.
+  Resolution turns a false reference into an honest absence; it does NOT
+  create the linkage, and the linkage gap is a separate open item -
+  mtg-research/sclinico-to-omop#181, which proposes a standalone LAB
+  episode visit job. Measure the match rate before reading a NULL column
+  as a regression.
 
 No hop through ``tbw_ex_test``/``tbw_ex_exam`` for the join graph itself:
 ``tbw_ex_exam`` still has no model in ``clinidata_new_schemas``, and even
@@ -386,8 +503,7 @@ already carried by ``value_as_number``.
 | `measurement_type_concept_id` |  | constant / default |
 | `operator_concept_id` | `clinidata.dtw_test_result.normal_value` |  |
 | `value_as_number` | `clinidata.dtw_test_result.normal_value` |  |
-| `visit_occurrence_id` | `clinidata.dtv_ext_patient_episode.ext_patient_episode_code` |  |
-| `visit_occurrence_id` | `clinidata.tbw_ext_patient_episode_type.code` |  |
+| `visit_occurrence_id` | `visit_occurrence.visit_occurrence_id` |  |
 | `measurement_source_value` | `clinidata.dtw_test_result.ex_test_id` |  |
 | `measurement_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `measurement_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
@@ -465,3 +581,4 @@ literals only (see the test notes), not over real notes.
 
 - `del_measurements_with_no_person` — Delete Measurement rows that reference a non-existent person.
 - `del_measurements_with_future_date` — Delete Measurement rows whose measurement date is in the future.
+- `del_measurements_before_birth` — Delete Measurement rows dated before the person's birth.

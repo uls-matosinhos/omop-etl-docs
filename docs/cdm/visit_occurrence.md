@@ -18,7 +18,7 @@
 | `visit_source_value` | `sgd.blo_registo.cod_espec_req` |  |
 | `visit_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.visit_concept_id, source_to_concept_map_1.source_concept_id, 0) |
 | `visit_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.visit_concept_id, source_to_concept_map_1.source_concept_id, 0) |
-| `visit_source_concept_id` |  | 0 |
+| `visit_source_concept_id` | `concept.concept_id` | coalesce(concept_1.concept_id, 0) |
 | `admitted_from_source_value` | `sgd.blo_registo.cod_proveniencia` |  |
 | `admitted_from_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `admitted_from_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
@@ -48,7 +48,7 @@ This function focuses on medical consultations (ConRegistadas, ConRegistadasAlta
 | `visit_source_value` |  | constant / default |
 | `visit_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.visit_concept_id, source_to_concept_map_1.source_concept_id, 0) |
 | `visit_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.visit_concept_id, source_to_concept_map_1.source_concept_id, 0) |
-| `visit_source_concept_id` |  | 0 |
+| `visit_source_concept_id` | `concept.concept_id` | coalesce(concept_1.concept_id, 0) |
 | `admitted_from_source_value` |  | constant / default |
 | `admitted_from_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `admitted_from_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
@@ -78,7 +78,7 @@ This function processes Day Hospital sessions (HdiSessoes, HdiAdmissoes, HdiAlta
 | `visit_source_value` |  | constant / default |
 | `visit_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.visit_concept_id, source_to_concept_map_1.source_concept_id, 0) |
 | `visit_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.visit_concept_id, source_to_concept_map_1.source_concept_id, 0) |
-| `visit_source_concept_id` |  | 0 |
+| `visit_source_concept_id` | `concept.concept_id` | coalesce(concept_1.concept_id, 0) |
 | `admitted_from_source_value` |  | constant / default |
 | `admitted_from_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `admitted_from_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
@@ -145,14 +145,14 @@ have. Tracked as a follow-up; the non-RAD acts remain reachable in
 | `visit_source_value` | `sgd.ide_rad_episodios.cod_especialidade` |  |
 | `visit_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.visit_concept_id, source_to_concept_map_1.source_concept_id, 0) |
 | `visit_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.visit_concept_id, source_to_concept_map_1.source_concept_id, 0) |
-| `visit_source_concept_id` |  | 0 |
+| `visit_source_concept_id` | `concept.concept_id` | coalesce(concept_1.concept_id, 0) |
 | `admitted_from_source_value` | `sgd.ide_rad_episodios.cod_proveniencia` |  |
 | `admitted_from_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `admitted_from_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 
 ## `sgd_int_altas_hospital_to_visit_occurrence`
 
-**Reads:** `sgd.int_admissoes`, `sgd.int_altas_hospital`, `sgd.ide_hospitalar`, `sgd.int_transferencias`
+**Reads:** `sgd.int_admissoes`, `sgd.int_altas_hospital`, `sgd.ide_hospitalar`, `sgd.int_transferencias`, `omop_cdm_ohdsi.person`
 
 Maps data from SGD IntAdmissoes, IntAltasHospital, and IdeHospitalar to the OMOP VISIT_OCCURRENCE table.
 
@@ -163,22 +163,20 @@ This function integrates inpatient admissions and discharges data (IntAdmissoes,
 | CDM column | Source | Note |
 |---|---|---|
 | `visit_occurrence_id` | `sgd.int_admissoes.int_episodio` |  |
-| `person_id` | `sgd.ide_hospitalar.num_ident_regional` |  |
+| `person_id` | `person.person_id` |  |
 | `visit_start_date` | `sgd.int_admissoes.dta_internamento` |  |
 | `visit_end_date` | `sgd.int_admissoes.dta_internamento` |  |
-| `visit_end_date` | `sgd.int_altas_hospital.dta_alta_admin` |  |
 | `visit_type_concept_id` |  | constant / default |
 | `visit_start_datetime` | `sgd.int_admissoes.dta_internamento` |  |
 | `visit_end_datetime` | `sgd.int_admissoes.dta_internamento` |  |
-| `visit_end_datetime` | `sgd.int_altas_hospital.dta_alta_admin` |  |
 | `visit_source_value` | `sgd.int_transferencias.cod_especialidade` |  |
 | `visit_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.visit_concept_id, source_to_concept_map_1.source_concept_id, 0) |
 | `visit_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.visit_concept_id, source_to_concept_map_1.source_concept_id, 0) |
-| `visit_source_concept_id` |  | 0 |
+| `visit_source_concept_id` | `concept.concept_id` | coalesce(concept_1.concept_id, 0) |
 | `admitted_from_source_value` | `sgd.int_admissoes.cod_proveniencia` |  |
 | `admitted_from_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `admitted_from_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
-| `discharged_to_source_value` | `sgd.int_altas_hospital.cod_destino` |  |
+| `discharged_to_source_value` |  | constant / default |
 | `discharged_to_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `discharged_to_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 
@@ -198,19 +196,17 @@ This function integrates urgent care admission and discharge data (UrgAdmissoes,
 | `person_id` | `person.person_id` |  |
 | `visit_start_date` | `sgd.urg_admissoes.dta_admissao` |  |
 | `visit_end_date` | `sgd.urg_admissoes.dta_admissao` |  |
-| `visit_end_date` | `sgd.urg_altas.dta_alta` |  |
 | `visit_type_concept_id` |  | constant / default |
 | `visit_start_datetime` | `sgd.urg_admissoes.dta_admissao` |  |
 | `visit_end_datetime` | `sgd.urg_admissoes.dta_admissao` |  |
-| `visit_end_datetime` | `sgd.urg_altas.dta_alta` |  |
-| `visit_source_value` | `sgd.urg_altas.cod_unidade_espec` |  |
+| `visit_source_value` |  | constant / default |
 | `visit_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.visit_concept_id, source_to_concept_map_1.source_concept_id, 0) |
 | `visit_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.visit_concept_id, source_to_concept_map_1.source_concept_id, 0) |
-| `visit_source_concept_id` |  | 0 |
+| `visit_source_concept_id` | `concept.concept_id` | coalesce(concept_1.concept_id, 0) |
 | `admitted_from_source_value` | `sgd.urg_admissoes.cod_proveniencia` |  |
 | `admitted_from_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `admitted_from_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
-| `discharged_to_source_value` | `sgd.urg_altas.cod_destino` |  |
+| `discharged_to_source_value` |  | constant / default |
 | `discharged_to_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `discharged_to_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 
@@ -239,7 +235,7 @@ This function integrates urgent care admission and discharge data (UrgAdmissoes,
 | `visit_source_value` | `sinus.sam_consultas.modo_realizacao` |  |
 | `visit_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.visit_concept_id, source_to_concept_map_1.source_concept_id, 0) |
 | `visit_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.visit_concept_id, source_to_concept_map_1.source_concept_id, 0) |
-| `visit_source_concept_id` |  | 0 |
+| `visit_source_concept_id` | `concept.concept_id` | coalesce(concept_1.concept_id, 0) |
 | `admitted_from_source_value` |  | constant / default |
 | `admitted_from_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `admitted_from_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |

@@ -38,7 +38,7 @@ Key field mappings are as follows:
 | `gender_source_value` | `sgd.ide_identificacao.sexo` |  |
 | `gender_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `gender_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
-| `gender_source_concept_id` |  | 0 |
+| `gender_source_concept_id` | `concept.concept_id` | coalesce(concept_1.concept_id, 0) |
 | `race_source_concept_id` |  | 0 |
 | `ethnicity_source_concept_id` |  | 0 |
 
@@ -80,6 +80,6 @@ Key field mappings are as follows:
 | `gender_source_value` | `sinus.idu_ident_ut.sexo` |  |
 | `gender_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `gender_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
-| `gender_source_concept_id` |  | 0 |
+| `gender_source_concept_id` | `concept.concept_id` | coalesce(concept_1.concept_id, 0) |
 | `race_source_concept_id` |  | 0 |
 | `ethnicity_source_concept_id` |  | 0 |

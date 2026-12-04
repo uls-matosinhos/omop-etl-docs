@@ -12,4 +12,5 @@ DARWIN EU® data quality review and are addressed in subsequent releases.
 | Dates | A small number of implausible dates (before 1900 / in the future) | cleaning rule extension planned |
 | `DOSE_ERA` | Not generated | under evaluation |
 | `OBSERVATION` | Not populated in the current release | correction in progress |
+| Episodes | Treatment episodes derived from hospital pharmacy prescriptions (SGICM) are not loaded in the December 2026 release; chemotherapy administration episodes are | correction in progress |
 | Vocabulary | CPT4 not loaded | next vocabulary reload |

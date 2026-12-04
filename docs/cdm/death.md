@@ -8,9 +8,9 @@
 
 | CDM column | Source | Note |
 |---|---|---|
-| `person_id` | `person.person_id` |  |
-| `death_date` | `sgd.ide_controle.dta_obito` |  |
-| `death_type_concept_id` |  | 32838 |
+| `person_id` |  | constant / default |
+| `death_date` |  | constant / default |
+| `death_type_concept_id` |  | 32817 |
 
 ## `sinus_idu_obitos_to_death`
 
@@ -20,11 +20,12 @@
 
 | CDM column | Source | Note |
 |---|---|---|
-| `person_id` | `person.person_id` |  |
-| `death_date` | `sinus.idu_obitos.dta_obit` |  |
-| `death_type_concept_id` |  | 32838 |
+| `person_id` |  | constant / default |
+| `death_date` |  | constant / default |
+| `death_type_concept_id` |  | 32817 |
 
 ## Cleaning
 
 - `del_deaths_with_no_person` — Delete Death rows that reference a non-existent person.
 - `del_deaths_with_future_date` — Delete Death rows whose death date is in the future.
+- `del_duplicate_deaths` — Keep one DEATH row per person: the earliest date, ties broken by x_id.

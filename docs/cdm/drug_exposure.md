@@ -2,7 +2,7 @@
 
 ## `sgd_med_items_receita_to_drug_exposure`
 
-**Reads:** `sgd.med_receitas`, `sgd.med_items_receita`, `sgd.ide_hospitalar`, `omop_cdm_ohdsi.visit_occurrence`, `aux.medicamento`
+**Reads:** `sgd.med_receitas`, `sgd.med_items_receita`, `sgd.ide_hospitalar`, `omop_cdm_ohdsi.visit_occurrence`, `aux.medicamento`, `omop_cdm_ohdsi.person`
 
 **Column mapping**
 
@@ -11,7 +11,7 @@
 | `drug_exposure_id` | `sgd.med_receitas.cod_receita` |  |
 | `drug_exposure_id` | `sgd.med_items_receita.medicamento` |  |
 | `drug_exposure_id` | `sgd.med_receitas.cod_modulo` |  |
-| `person_id` | `sgd.ide_hospitalar.num_ident_regional` |  |
+| `person_id` | `person.person_id` |  |
 | `drug_exposure_start_date` | `sgd.med_receitas.dta_prescricao` |  |
 | `drug_exposure_end_date` | `sgd.med_receitas.dta_prescricao` |  |
 | `drug_type_concept_id` |  | constant / default |
@@ -20,22 +20,21 @@
 | `quantity` | `sgd.med_items_receita.qt` |  |
 | `quantity` | `sgd.med_receitas.num_copias` |  |
 | `sig` | `sgd.med_items_receita.posologia` |  |
-| `visit_occurrence_id` | `sgd.med_receitas.num_episodio` |  |
-| `visit_occurrence_id` | `sgd.med_receitas.cod_modulo` |  |
+| `visit_occurrence_id` | `visit_occurrence.visit_occurrence_id` |  |
 | `drug_exposure_start_datetime` | `sgd.med_receitas.dta_prescricao` |  |
 | `drug_exposure_end_datetime` | `sgd.med_receitas.dta_prescricao` |  |
 | `drug_source_value` | `aux.medicamento.atc` |  |
 | `drug_source_value` | `aux.medicamento.med_id` |  |
 | `drug_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `drug_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
-| `drug_source_concept_id` |  | 0 |
+| `drug_source_concept_id` | `concept.concept_id` | coalesce(concept_1.concept_id, 0) |
 | `route_source_value` | `aux.medicamento.vias_admin_id` |  |
 | `route_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `route_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 
 ## `sinus_med_items_receita_to_drug_exposure`
 
-**Reads:** `sinus.med_receitas`, `sinus.med_items_receita`, `sinus.car_cartao_ut`, `omop_cdm_ohdsi.visit_occurrence`, `aux.medicamento`
+**Reads:** `sinus.med_receitas`, `sinus.med_items_receita`, `sinus.car_cartao_ut`, `omop_cdm_ohdsi.visit_occurrence`, `aux.medicamento`, `omop_cdm_ohdsi.person`
 
 **Column mapping**
 
@@ -43,7 +42,7 @@
 |---|---|---|
 | `drug_exposure_id` | `sinus.med_receitas.cod_receita` |  |
 | `drug_exposure_id` | `sinus.med_items_receita.medicamento` |  |
-| `person_id` | `sinus.car_cartao_ut.nir` |  |
+| `person_id` | `person.person_id` |  |
 | `drug_exposure_start_date` | `sinus.med_receitas.dta_prescricao` |  |
 | `drug_exposure_end_date` | `sinus.med_receitas.dta_prescricao` |  |
 | `drug_type_concept_id` |  | constant / default |
@@ -52,14 +51,14 @@
 | `quantity` | `sinus.med_items_receita.qt` |  |
 | `quantity` | `sinus.med_receitas.num_copias` |  |
 | `sig` | `sinus.med_items_receita.posologia` |  |
-| `visit_occurrence_id` | `sinus.med_receitas.num_episodio` |  |
+| `visit_occurrence_id` | `visit_occurrence.visit_occurrence_id` |  |
 | `drug_exposure_start_datetime` | `sinus.med_receitas.dta_prescricao` |  |
 | `drug_exposure_end_datetime` | `sinus.med_receitas.dta_prescricao` |  |
 | `drug_source_value` | `aux.medicamento.atc` |  |
 | `drug_source_value` | `aux.medicamento.med_id` |  |
 | `drug_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `drug_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
-| `drug_source_concept_id` |  | 0 |
+| `drug_source_concept_id` | `concept.concept_id` | coalesce(concept_1.concept_id, 0) |
 | `route_source_value` | `aux.medicamento.vias_admin_id` |  |
 | `route_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
 | `route_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, NULL, source_to_concept_map_1.source_concept_id, 0) |
@@ -100,8 +99,8 @@ this fallback was added.
 
 | CDM column | Source | Note |
 |---|---|---|
+| `drug_exposure_id` | `sgicm.ph_med_pres.linha` |  |
 | `drug_exposure_id` | `sgicm.ph_med_pres.prescricao` |  |
-| `drug_exposure_id` | `sgicm.ph_med_pres.dt_inicio` |  |
 | `drug_exposure_id` | `sgicm.ph_prescricoes.t_episodio` |  |
 | `person_id` | `visit_occurrence.person_id` |  |
 | `drug_exposure_start_date` |  | constant / default |
@@ -158,20 +157,20 @@ all of that gap, with this chnm_id fan-out as a probable contributor.
 
 | CDM Field                | Source                                             | Notes |
 | :----------------------- | :------------------------------------------------- | :---- |
-| drug_exposure_id         | sgicm.ph_med_pres.prescricao, row_number()         | Synthetic key: KS + id_modulo + prescricao x 100 + line |
+| drug_exposure_id         | sgicm.ph_med_pres.prescricao, sgicm.ph_med_pres.linha | Synthetic key: KS + id_modulo + prescricao x 100 + linha. The slot WIDTH of 100 is unjustified by the declared types and is blocked on site maxima -- see the keyspace note at the id expression (sclinico-to-omop#145). |
 | person_id                | cdm.visit_occurrence.person_id                     | Resolved via visit outer join -- still dropped by the framework's automatic NOT NULL guard on person_id if unmatched (see Inclusion Criteria) |
 | drug_exposure_start_date | sgicm.ph_prescricoes_amb.data_presc                | Prescription date -- sourced from amb, not from the ph_med_pres line, per 2026-08-21 discussion with Tiago |
 | drug_exposure_end_date   | sgicm.ph_med_pres.dt_fim (falls back to amb.data_presc) | Clamped: >= start_date and <= current date |
 | verbatim_end_date        | sgicm.ph_med_pres.dt_fim                           | Raw end date before clamping |
 | quantity                 | sgicm.ph_med_pres.qt_total                         | Total units prescribed for the line |
-| drug_type_concept_id     | 32838                                              | EHR administration record |
+| drug_type_concept_id     | 32838                                              | EHR prescription |
 | drug_source_value        | aux.chnm.atc, aux.chnm.chnm_id (falls back to sgicm.ph_medicamentos.codigo_atc, .medicamento) | SgicmDrugSemanticKey(atc, chnm) when chnm resolves, else SgicmCitoDrugSemanticKey(atc, medicamento) -> STC lookup key. chnm_id reached via ph_med_pres.medicamento -> ph_medicamentos.chnm, not ph_med_pres.chnm (see Transformation Logic). Fallback covers protocol/combination regimen codes with no chnm at all (issue #51) |
 | route_source_value       | aux.chnm.vias_admin_id (falls back to sgicm.ph_med_pres.via_adm) | InfarmedRouteSemanticKey(via) when chnm resolves, else SgicmCitoRouteSemanticKey(via) -> STC lookup key |
 | visit_occurrence_id      | sgicm.ph_prescricoes_amb.t_episodio + episodio     | Synthetic: KS.ORGANIZATION + id_modulo + episodio |
 
 ### ID Generation (Synthetic Keys)
 
-drug_exposure_id = KS.ORGANIZATION + KS.DRUG_EXPOSURE.SGICM_PH_PRESCRICOES_AMB + id_modulo + prescricao x 100 + row_number()
+drug_exposure_id = KS.ORGANIZATION + KS.DRUG_EXPOSURE.SGICM_PH_PRESCRICOES_AMB + id_modulo + prescricao x 100 + ph_med_pres.linha
 
 visit_occurrence_id = KS.ORGANIZATION + id_modulo + episodio (cast to Integer)
 
@@ -196,8 +195,8 @@ and is mapped onto COD_MODULO.CON (Consultas) rather than minting a new keyspace
 
 | CDM column | Source | Note |
 |---|---|---|
+| `drug_exposure_id` | `sgicm.ph_med_pres.linha` |  |
 | `drug_exposure_id` | `sgicm.ph_med_pres.prescricao` |  |
-| `drug_exposure_id` | `sgicm.ph_med_pres.dt_inicio` |  |
 | `drug_exposure_id` | `amb_candidates.t_episodio` |  |
 | `person_id` | `visit_occurrence.person_id` |  |
 | `drug_exposure_start_date` |  | constant / default |
@@ -205,8 +204,7 @@ and is mapped onto COD_MODULO.CON (Consultas) rather than minting a new keyspace
 | `verbatim_end_date` |  | constant / default |
 | `drug_type_concept_id` |  | constant / default |
 | `quantity` |  | constant / default |
-| `visit_occurrence_id` | `amb_candidates.episodio` |  |
-| `visit_occurrence_id` | `amb_candidates.t_episodio` |  |
+| `visit_occurrence_id` | `visit_occurrence.visit_occurrence_id` |  |
 | `drug_exposure_start_datetime` |  | constant / default |
 | `drug_exposure_end_datetime` |  | constant / default |
 | `drug_source_value` |  | constant / default |
@@ -256,7 +254,7 @@ every drug, not just the ATC-less ones.
 | drug_exposure_start_date | sgicm.ph_cito_preparacao.data_adm                                             | Administration date |
 | drug_exposure_end_date   | sgicm.ph_cito_preparacao.data_adm                                             | Same as start — single-day IV administration |
 | verbatim_end_date        | NULL                                                                          | Not applicable for single-day administration |
-| drug_type_concept_id     | 32838                                                                         | EHR administration record |
+| drug_type_concept_id     | 32825                                                                         | EHR dispensing record |
 | quantity                 | sgicm.ph_cito_protocolo_pres.dose                                             | Prescribed dose for this session |
 | dose_unit_source_value   | sgicm.ph_cito_protocolo_pres.unidade                                          | Unit of the prescribed dose (e.g. MG, MG/M2) |
 | route_source_value       | sgicm.ph_cito_protocolo_pres.via_adm                                          | SgicmCitoRouteSemanticKey(via) -> STC lookup key |
@@ -316,3 +314,4 @@ id_modulo is derived from sgicm.ph_cito_preparacao.t_episodio via COD_MODULO.KS_
 
 - `del_drugs_with_no_person` — Delete DrugExposure rows that reference a non-existent person.
 - `del_drugs_with_future_date` — Delete DrugExposure rows whose start or end date is in the future.
+- `del_drugs_before_birth` — Delete DrugExposure rows starting before the person's birth.

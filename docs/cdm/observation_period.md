@@ -2,15 +2,13 @@
 
 ## `to_observation_period`
 
-**Reads:** `omop_cdm_ohdsi.visit_occurrence`
+**Reads:** `omop_cdm_ohdsi.visit_occurrence`, `omop_cdm_ohdsi.death`
 
 Derive ObservationPeriod rows from VisitOccurrence data.
 
 Groups VISIT_OCCURRENCE by ``person_id`` and computes the earliest visit
 start date and latest visit end date to define a single observation period
-per person.  The ``period_type_concept_id`` is set to 32838
-(*"Period while enrolled in insurance"* – the standard OMOP concept for
-a period derived from EHR data).
+per person. The end date is then CLAMPED - see below.
 
 This is a simplified derivation; more advanced implementations may
 produce multiple observation periods per person when gaps in visit
@@ -20,9 +18,10 @@ coverage exceed a configurable threshold.
 
 | CDM column | Source | Note |
 |---|---|---|
-| `person_id` | `visit_occurrence.person_id` |  |
-| `start_date` | `visit_occurrence.visit_start_date` | min(visit_occurrence_1.visit_start_date) |
-| `end_date` | `visit_occurrence.visit_end_date` | max(visit_occurrence_1.visit_end_date) |
+| `person_id` |  | constant / default |
+| `start_date` |  | constant / default |
+| `end_date` |  | constant / default |
+| `death_date` |  | constant / default |
 
 ## Cleaning
 

@@ -182,7 +182,7 @@ inpatient job.
 | `cost_id` | `sgd.med_receitas.cod_modulo` | 1000002800000000000 + CAST(med_receitas_1.num_episodio AS BIGINT) * 1000 + row_number() OVER (PARTITION BY CASE WHEN (med_receitas_1.cod_modulo = 'URG') THEN 10000000000 WHEN (med_receitas_1.cod_modulo = 'CON') THEN 20000000000 WHEN (med_receitas_1.cod_modulo = 'INT') THEN 30000000000 WHEN (med_receitas_1.cod_modulo = 'HDI') THEN 40000000000 WHEN (med_receitas_1.cod_modulo = 'RAD') THEN 50000000000 WHEN (med_receitas_1.cod_modulo = 'LAB') THEN 60000000000 WHEN (med_receitas_1.cod_modulo = 'BLO') THEN 70000000000 END + med_receitas_1.num_episodio) |
 | `cost_event_id` | `drug_exposure.drug_exposure_id` |  |
 | `cost_domain_id` |  | 'Drug' |
-| `cost_type_concept_id` |  | 32838 |
+| `cost_type_concept_id` |  | 32814 |
 | `currency_concept_id` |  | 44818568 |
 | `total_cost` | `sgd.med_items_receita.preco_pvp` | CASE WHEN (med_items_receita_1.linha_renovavel = 'N') THEN coalesce(CASE WHEN (med_items_receita_1.qt = 0) THEN 1 ELSE med_items_receita_1.qt END, 1) ELSE coalesce(CASE WHEN (med_items_receita_1.qt = 0) THEN 1 ELSE med_items_receita_1.qt END, 1) * coalesce(CASE WHEN (med_receitas_1.num_copias = 0) THEN 1 ELSE med_receitas_1.num_copias END, 1) END * med_items_receita_1.preco_pvp |
 | `total_cost` | `sgd.med_items_receita.linha_renovavel` | CASE WHEN (med_items_receita_1.linha_renovavel = 'N') THEN coalesce(CASE WHEN (med_items_receita_1.qt = 0) THEN 1 ELSE med_items_receita_1.qt END, 1) ELSE coalesce(CASE WHEN (med_items_receita_1.qt = 0) THEN 1 ELSE med_items_receita_1.qt END, 1) * coalesce(CASE WHEN (med_receitas_1.num_copias = 0) THEN 1 ELSE med_receitas_1.num_copias END, 1) END * med_items_receita_1.preco_pvp |
@@ -200,9 +200,13 @@ inpatient job.
 | `cost_id` | `sinus.med_receitas.num_episodio` | 1000002900000000000 + CAST(med_receitas_1.num_episodio AS BIGINT) * 1000 + row_number() OVER (PARTITION BY 80000000000 + med_receitas_1.num_episodio) |
 | `cost_event_id` | `drug_exposure.drug_exposure_id` |  |
 | `cost_domain_id` |  | 'Drug' |
-| `cost_type_concept_id` |  | 32838 |
+| `cost_type_concept_id` |  | 32814 |
 | `currency_concept_id` |  | 44818568 |
 | `total_cost` | `sinus.med_items_receita.preco_pvp` | CASE WHEN (med_items_receita_1.linha_renovavel = 'N') THEN coalesce(CASE WHEN (med_items_receita_1.qt = 0) THEN 1 ELSE med_items_receita_1.qt END, 1) ELSE coalesce(CASE WHEN (med_items_receita_1.qt = 0) THEN 1 ELSE med_items_receita_1.qt END, 1) * coalesce(CASE WHEN (med_receitas_1.num_copias = 0) THEN 1 ELSE med_receitas_1.num_copias END, 1) END * med_items_receita_1.preco_pvp |
 | `total_cost` | `sinus.med_items_receita.linha_renovavel` | CASE WHEN (med_items_receita_1.linha_renovavel = 'N') THEN coalesce(CASE WHEN (med_items_receita_1.qt = 0) THEN 1 ELSE med_items_receita_1.qt END, 1) ELSE coalesce(CASE WHEN (med_items_receita_1.qt = 0) THEN 1 ELSE med_items_receita_1.qt END, 1) * coalesce(CASE WHEN (med_receitas_1.num_copias = 0) THEN 1 ELSE med_receitas_1.num_copias END, 1) END * med_items_receita_1.preco_pvp |
 | `total_cost` | `sinus.med_items_receita.qt` | CASE WHEN (med_items_receita_1.linha_renovavel = 'N') THEN coalesce(CASE WHEN (med_items_receita_1.qt = 0) THEN 1 ELSE med_items_receita_1.qt END, 1) ELSE coalesce(CASE WHEN (med_items_receita_1.qt = 0) THEN 1 ELSE med_items_receita_1.qt END, 1) * coalesce(CASE WHEN (med_receitas_1.num_copias = 0) THEN 1 ELSE med_receitas_1.num_copias END, 1) END * med_items_receita_1.preco_pvp |
 | `total_cost` | `sinus.med_receitas.num_copias` | CASE WHEN (med_items_receita_1.linha_renovavel = 'N') THEN coalesce(CASE WHEN (med_items_receita_1.qt = 0) THEN 1 ELSE med_items_receita_1.qt END, 1) ELSE coalesce(CASE WHEN (med_items_receita_1.qt = 0) THEN 1 ELSE med_items_receita_1.qt END, 1) * coalesce(CASE WHEN (med_receitas_1.num_copias = 0) THEN 1 ELSE med_receitas_1.num_copias END, 1) END * med_items_receita_1.preco_pvp |
+
+## Cleaning
+
+- `del_costs_with_no_event` — Delete Cost rows whose costed event no longer exists.

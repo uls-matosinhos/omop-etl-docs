@@ -13,7 +13,7 @@ job (parity-tested).
 
 * Grain (Option A): ONE episode per 0900 line. Course grouping (Option B) is NOT done.
 * PRESCRIBED, not administered: episode_type_concept_id = 32838 'EHR prescription'.
-  Contrast with the cito episodes (32882, from administration sessions).
+  Contrast with the cito episodes (32882, derived from pharmacy preparation records).
 * Regimen: episode_object_concept_id = STC(SgicmPrescProtocoloSemanticKey(medicamento)),
   valid rows, non-NULL target; more than one distinct valid target fails the job (data
   integrity error). OWNER DECISION (reversed from an earlier "no STC row = no episode" rule):
@@ -27,8 +27,9 @@ job (parity-tested).
   it is never an STC key (keys are 'medicamento/<code>/regimen'), so omop_job's automatic
   STC resolution of episode_concept_id finds nothing and the constant 32531 stands.
 * episode_id = KS.ORGANIZATION + KS.EPISODE.SGICM_PH_PRESCRICOES + id_modulo + prescricao * 100
-  + row_number, row_number over the 0900 lines of a prescricao ordered by (dt_inicio, linha),
-  computed BEFORE STC filtering so curation does not shift ids. More than 99 such lines in one
+  + ph_med_pres.linha (the SOURCE line number, not a batch-local row_number -- kept in lockstep
+  with the drug_exposure job, see sclinico-to-omop#145), computed BEFORE STC filtering so
+  curation does not shift ids. A linha above 99 in one
   prescricao fails the job (row-dependent guard) rather than colliding.
 * episode_number = chronological rank per person WITHIN THIS JOB'S rows (start, end, id).
   Not global across the cito job or the amb job: a person's numbers can repeat across sources.
@@ -42,7 +43,7 @@ job (parity-tested).
 
 | CDM Field                 | Source                                                  |
 | :------------------------ | :------------------------------------------------------ |
-| episode_id                | KS + id_modulo + prescricao*100 + row_number            |
+| episode_id                | KS + id_modulo + prescricao*100 + ph_med_pres.linha     |
 | person_id                 | cdm.visit_occurrence.person_id                          |
 | episode_concept_id        | constant 32531 (Treatment Regimen)                      |
 | episode_start_date        | ph_med_pres.dt_inicio                                   |
@@ -57,7 +58,6 @@ job (parity-tested).
 | CDM column | Source | Note |
 |---|---|---|
 | `episode_id` | `sgicm.ph_prescricoes.t_episodio` |  |
-| `episode_id` | `sgicm.ph_med_pres.dt_inicio` |  |
 | `episode_id` | `sgicm.ph_med_pres.linha` |  |
 | `episode_id` | `sgicm.ph_med_pres.prescricao` |  |
 | `person_id` | `visit_occurrence.person_id` |  |
@@ -94,8 +94,9 @@ episode_number per person within this job's rows), except:
 * Dates: start = ph_prescricoes_amb.data_presc (must be within [REF_START_DATE, now]);
   end = coalesce(ph_med_pres.dt_fim, data_presc), raised to >= start and lowered to <= now.
 * episode_id = KS.ORGANIZATION + KS.EPISODE.SGICM_PH_PRESCRICOES_AMB + id_modulo +
-  ph_med_pres.prescricao * 100 + row_number, over the 0900 lines of a ph_med_pres.prescricao
-  ordered by (dt_inicio, linha), computed BEFORE STC filtering. More than 99 lines fails the
+  ph_med_pres.prescricao * 100 + ph_med_pres.linha (the SOURCE line number, not a batch-local
+  row_number -- kept in lockstep with the drug_exposure job, see sclinico-to-omop#145),
+  computed BEFORE STC filtering. A linha above 99 fails the
   job. The visit is required (person_id comes only from it).
 * id_modulo maps COD_MODULO short codes and T_EPISODIO words; 'MED' -> CON; as the drug job.
 
@@ -104,7 +105,6 @@ episode_number per person within this job's rows), except:
 | CDM column | Source | Note |
 |---|---|---|
 | `episode_id` | `amb_candidates.t_episodio` |  |
-| `episode_id` | `sgicm.ph_med_pres.dt_inicio` |  |
 | `episode_id` | `sgicm.ph_med_pres.linha` |  |
 | `episode_id` | `sgicm.ph_med_pres.prescricao` |  |
 | `person_id` | `visit_occurrence.person_id` |  |
@@ -218,3 +218,7 @@ table, so it must run after the drug_exposure job; lypto orders that from the sr
 | `episode_concept_id` | `source_to_concept_map.target_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.episode_concept_id, source_to_concept_map_1.source_concept_id, 0) |
 | `episode_concept_id` | `source_to_concept_map.source_concept_id` | coalesce(source_to_concept_map_1.target_concept_id, wrapper.episode_concept_id, source_to_concept_map_1.source_concept_id, 0) |
 | `episode_source_concept_id` |  | 0 |
+
+## Cleaning
+
+- `del_episodes_with_no_person` — Delete Episode rows that reference a non-existent person.

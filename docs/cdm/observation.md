@@ -51,3 +51,4 @@ overwrite_lag 30 days). A --no-incremental reload is REQUIRED after STC changes.
 
 - `del_observations_with_no_person` — Delete Observation rows that reference a non-existent person.
 - `del_observations_with_future_date` — Delete Observation rows whose observation date is in the future.
+- `del_observations_before_birth` — Delete Observation rows dated before the person's birth.
