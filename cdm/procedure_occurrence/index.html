@@ -1161,7 +1161,7 @@
 
 <h1 id="procedure_occurrence">PROCEDURE_OCCURRENCE</h1>
 <h2 id="sgd_blo_registo_to_procedure_occurrence"><code>sgd_blo_registo_to_procedure_occurrence</code></h2>
-<p><strong>Reads:</strong> <code>sgd.blo_reg_acir</code>, <code>sgd.blo_registo</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Reads:</strong> <code>sgd.blo_reg_acir</code>, <code>sgd.blo_registo</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1179,7 +1179,7 @@
 </tr>
 <tr>
 <td><code>person_id</code></td>
-<td><code>sgd.ide_hospitalar.num_ident_regional</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1224,7 +1224,7 @@
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>sgd.blo_registo.blo_num_reg</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1279,13 +1279,13 @@
 </tr>
 <tr>
 <td><code>procedure_source_concept_id</code></td>
-<td></td>
-<td>0</td>
+<td><code>concept.concept_id</code></td>
+<td>coalesce(concept_1.concept_id, 0)</td>
 </tr>
 </tbody>
 </table>
 <h2 id="sgd_ide_proc_doente_to_procedure_occurrence"><code>sgd_ide_proc_doente_to_procedure_occurrence</code></h2>
-<p><strong>Reads:</strong> <code>sgd.ide_proc_doente</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Reads:</strong> <code>sgd.ide_proc_doente</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1303,7 +1303,7 @@
 </tr>
 <tr>
 <td><code>person_id</code></td>
-<td><code>sgd.ide_hospitalar.num_ident_regional</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1348,12 +1348,7 @@
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>sgd.ide_proc_doente.num_episodio</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>visit_occurrence_id</code></td>
-<td><code>sgd.ide_proc_doente.cod_modulo</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1408,13 +1403,13 @@
 </tr>
 <tr>
 <td><code>procedure_source_concept_id</code></td>
-<td></td>
-<td>0</td>
+<td><code>concept.concept_id</code></td>
+<td>coalesce(concept_1.concept_id, 0)</td>
 </tr>
 </tbody>
 </table>
 <h2 id="sgd_ide_rad_doente_to_procedure_occurrence"><code>sgd_ide_rad_doente_to_procedure_occurrence</code></h2>
-<p><strong>Reads:</strong> <code>sgd.ide_rad_doente</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Reads:</strong> <code>sgd.ide_rad_doente</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1432,7 +1427,7 @@
 </tr>
 <tr>
 <td><code>person_id</code></td>
-<td><code>sgd.ide_hospitalar.num_ident_regional</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1477,12 +1472,7 @@
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>sgd.ide_rad_doente.num_episodio</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>visit_occurrence_id</code></td>
-<td><code>sgd.ide_rad_doente.cod_modulo</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1532,8 +1522,8 @@
 </tr>
 <tr>
 <td><code>procedure_source_concept_id</code></td>
-<td></td>
-<td>0</td>
+<td><code>concept.concept_id</code></td>
+<td>coalesce(concept_1.concept_id, 0)</td>
 </tr>
 </tbody>
 </table>
@@ -1541,6 +1531,7 @@
 <ul>
 <li><code>del_procedures_with_no_person</code> — Delete ProcedureOccurrence rows that reference a non-existent person.</li>
 <li><code>del_procedures_with_future_date</code> — Delete ProcedureOccurrence rows whose date is in the future.</li>
+<li><code>del_procedures_before_birth</code> — Delete ProcedureOccurrence rows dated before the person's birth.</li>
 </ul>
 
 

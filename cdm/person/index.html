@@ -1204,8 +1204,8 @@ SClínico tables: <code>IdeHospitalar</code> (aliased as <code>p</code>) and <co
 </tr>
 <tr>
 <td><code>gender_source_concept_id</code></td>
-<td></td>
-<td>0</td>
+<td><code>concept.concept_id</code></td>
+<td>coalesce(concept_1.concept_id, 0)</td>
 </tr>
 <tr>
 <td><code>race_source_concept_id</code></td>
@@ -1307,8 +1307,8 @@ SClínico SINUS tables: <code>CarCartaoUt</code> (aliased as <code>t</code>) and
 </tr>
 <tr>
 <td><code>gender_source_concept_id</code></td>
-<td></td>
-<td>0</td>
+<td><code>concept.concept_id</code></td>
+<td>coalesce(concept_1.concept_id, 0)</td>
 </tr>
 <tr>
 <td><code>race_source_concept_id</code></td>

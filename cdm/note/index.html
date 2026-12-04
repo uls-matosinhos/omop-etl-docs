@@ -1227,7 +1227,7 @@
 
 <h1 id="note">NOTE</h1>
 <h2 id="sape_status_to_note"><code>sape_status_to_note</code></h2>
-<p><strong>Reads:</strong> <code>sape.status</code>, <code>sape.contactos</code>, <code>sinus.car_cartao_ut</code></p>
+<p><strong>Reads:</strong> <code>sape.status</code>, <code>sape.contactos</code>, <code>sinus.car_cartao_ut</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1245,7 +1245,7 @@
 </tr>
 <tr>
 <td><code>person_id</code></td>
-<td><code>sinus.car_cartao_ut.nir</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1306,7 +1306,7 @@
 </tbody>
 </table>
 <h2 id="sgd_cli_diario_to_note"><code>sgd_cli_diario_to_note</code></h2>
-<p><strong>Reads:</strong> <code>sgd.cli_diario</code>, <code>sgd.int_admissoes</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Reads:</strong> <code>sgd.cli_diario</code>, <code>sgd.int_admissoes</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.person</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1324,7 +1324,7 @@
 </tr>
 <tr>
 <td><code>person_id</code></td>
-<td><code>sgd.ide_hospitalar.num_ident_regional</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1374,12 +1374,7 @@
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>sgd.cli_diario.num_episodio</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>visit_occurrence_id</code></td>
-<td><code>sgd.cli_diario.cod_modulo</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1420,7 +1415,7 @@
 </tbody>
 </table>
 <h2 id="sgd_int_historia_clinica_to_note"><code>sgd_int_historia_clinica_to_note</code></h2>
-<p><strong>Reads:</strong> <code>sgd.int_historia_clinica</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Reads:</strong> <code>sgd.int_historia_clinica</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1438,7 +1433,7 @@
 </tr>
 <tr>
 <td><code>person_id</code></td>
-<td><code>sgd.ide_hospitalar.num_ident_regional</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1478,7 +1473,7 @@
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>sgd.int_historia_clinica.int_episodio</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1499,7 +1494,7 @@
 </tbody>
 </table>
 <h2 id="sgd_sys_outros_items_doc_to_note"><code>sgd_sys_outros_items_doc_to_note</code></h2>
-<p><strong>Reads:</strong> <code>sgd.sys_documentos</code>, <code>sgd.sys_outros_items_doc</code>, <code>sgd.sys_items_documento</code>, <code>sgd.sys_dominios</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Reads:</strong> <code>sgd.sys_documentos</code>, <code>sgd.sys_outros_items_doc</code>, <code>sgd.sys_items_documento</code>, <code>sgd.sys_dominios</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1516,8 +1511,13 @@
 <td></td>
 </tr>
 <tr>
+<td><code>note_id</code></td>
+<td><code>sgd.sys_documentos.cod_documento</code></td>
+<td></td>
+</tr>
+<tr>
 <td><code>person_id</code></td>
-<td><code>sgd.ide_hospitalar.num_ident_regional</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1567,12 +1567,7 @@
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>sgd.sys_documentos.num_episodio</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>visit_occurrence_id</code></td>
-<td><code>sgd.sys_documentos.cod_modulo</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1608,7 +1603,7 @@
 </tbody>
 </table>
 <h2 id="sgd_sys_textos_to_note"><code>sgd_sys_textos_to_note</code></h2>
-<p><strong>Reads:</strong> <code>sgd.sys_documentos</code>, <code>sgd.sys_textos</code>, <code>sgd.sys_items_documento</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Reads:</strong> <code>sgd.sys_documentos</code>, <code>sgd.sys_textos</code>, <code>sgd.sys_items_documento</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1621,7 +1616,7 @@
 <tbody>
 <tr>
 <td><code>note_id</code></td>
-<td><code>sgd.sys_items_documento.ordem</code></td>
+<td><code>sgd.sys_textos.cod_item</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1631,7 +1626,7 @@
 </tr>
 <tr>
 <td><code>person_id</code></td>
-<td><code>sgd.ide_hospitalar.num_ident_regional</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1676,12 +1671,7 @@
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>sgd.sys_documentos.num_episodio</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>visit_occurrence_id</code></td>
-<td><code>sgd.sys_documentos.cod_modulo</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1717,7 +1707,7 @@
 </tbody>
 </table>
 <h2 id="sinus_med_soap_to_note"><code>sinus_med_soap_to_note</code></h2>
-<p><strong>Reads:</strong> <code>sinus.med_soap</code>, <code>sinus.car_cartao_ut</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Reads:</strong> <code>sinus.med_soap</code>, <code>sinus.car_cartao_ut</code>, <code>omop_cdm_ohdsi.person</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1730,17 +1720,17 @@
 <tbody>
 <tr>
 <td><code>note_id</code></td>
-<td><code>%(123259564724048 anon)s.note_id</code></td>
+<td><code>%(135901066960272 anon)s.note_id</code></td>
 <td></td>
 </tr>
 <tr>
 <td><code>person_id</code></td>
-<td><code>%(123259564724048 anon)s.person_id</code></td>
+<td><code>%(135901066960272 anon)s.person_id</code></td>
 <td></td>
 </tr>
 <tr>
 <td><code>note_date</code></td>
-<td><code>%(123259564724048 anon)s.dta_registo</code></td>
+<td><code>%(135901066960272 anon)s.dta_registo</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1750,7 +1740,7 @@
 </tr>
 <tr>
 <td><code>note_text</code></td>
-<td><code>%(123259564724048 anon)s.texto</code></td>
+<td><code>%(135901066960272 anon)s.texto</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1765,17 +1755,17 @@
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>%(123259564724048 anon)s.visit_occurrence_id</code></td>
+<td><code>%(135901066960272 anon)s.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
 <td><code>note_datetime</code></td>
-<td><code>%(123259564724048 anon)s.dta_registo</code></td>
+<td><code>%(135901066960272 anon)s.dta_registo</code></td>
 <td></td>
 </tr>
 <tr>
 <td><code>note_source_value</code></td>
-<td><code>%(123259564724048 anon)s.col</code></td>
+<td><code>%(135901066960272 anon)s.col</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1794,6 +1784,7 @@
 <ul>
 <li><code>del_notes_with_no_person</code> — Delete Note rows that reference a non-existent person.</li>
 <li><code>del_notes_with_future_date</code> — Delete Note rows whose note date is in the future.</li>
+<li><code>del_notes_before_birth</code> — Delete Note rows dated before the person's birth.</li>
 </ul>
 
 

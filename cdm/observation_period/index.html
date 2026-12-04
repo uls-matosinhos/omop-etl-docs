@@ -1117,13 +1117,11 @@
 
 <h1 id="observation_period">OBSERVATION_PERIOD</h1>
 <h2 id="to_observation_period"><code>to_observation_period</code></h2>
-<p><strong>Reads:</strong> <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Reads:</strong> <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>omop_cdm_ohdsi.death</code></p>
 <p>Derive ObservationPeriod rows from VisitOccurrence data.</p>
 <p>Groups VISIT_OCCURRENCE by <code>person_id</code> and computes the earliest visit
 start date and latest visit end date to define a single observation period
-per person.  The <code>period_type_concept_id</code> is set to 32838
-(<em>"Period while enrolled in insurance"</em> – the standard OMOP concept for
-a period derived from EHR data).</p>
+per person. The end date is then CLAMPED - see below.</p>
 <p>This is a simplified derivation; more advanced implementations may
 produce multiple observation periods per person when gaps in visit
 coverage exceed a configurable threshold.</p>
@@ -1139,18 +1137,23 @@ coverage exceed a configurable threshold.</p>
 <tbody>
 <tr>
 <td><code>person_id</code></td>
-<td><code>visit_occurrence.person_id</code></td>
 <td></td>
+<td>constant / default</td>
 </tr>
 <tr>
 <td><code>start_date</code></td>
-<td><code>visit_occurrence.visit_start_date</code></td>
-<td>min(visit_occurrence_1.visit_start_date)</td>
+<td></td>
+<td>constant / default</td>
 </tr>
 <tr>
 <td><code>end_date</code></td>
-<td><code>visit_occurrence.visit_end_date</code></td>
-<td>max(visit_occurrence_1.visit_end_date)</td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
+<td><code>death_date</code></td>
+<td></td>
+<td>constant / default</td>
 </tr>
 </tbody>
 </table>

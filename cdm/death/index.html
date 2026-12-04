@@ -1152,18 +1152,18 @@
 <tbody>
 <tr>
 <td><code>person_id</code></td>
-<td><code>person.person_id</code></td>
 <td></td>
+<td>constant / default</td>
 </tr>
 <tr>
 <td><code>death_date</code></td>
-<td><code>sgd.ide_controle.dta_obito</code></td>
 <td></td>
+<td>constant / default</td>
 </tr>
 <tr>
 <td><code>death_type_concept_id</code></td>
 <td></td>
-<td>32838</td>
+<td>32817</td>
 </tr>
 </tbody>
 </table>
@@ -1181,18 +1181,18 @@
 <tbody>
 <tr>
 <td><code>person_id</code></td>
-<td><code>person.person_id</code></td>
 <td></td>
+<td>constant / default</td>
 </tr>
 <tr>
 <td><code>death_date</code></td>
-<td><code>sinus.idu_obitos.dta_obit</code></td>
 <td></td>
+<td>constant / default</td>
 </tr>
 <tr>
 <td><code>death_type_concept_id</code></td>
 <td></td>
-<td>32838</td>
+<td>32817</td>
 </tr>
 </tbody>
 </table>
@@ -1200,6 +1200,7 @@
 <ul>
 <li><code>del_deaths_with_no_person</code> — Delete Death rows that reference a non-existent person.</li>
 <li><code>del_deaths_with_future_date</code> — Delete Death rows whose death date is in the future.</li>
+<li><code>del_duplicate_deaths</code> — Keep one DEATH row per person: the earliest date, ties broken by x_id.</li>
 </ul>
 
 

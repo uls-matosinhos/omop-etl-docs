@@ -1161,7 +1161,7 @@
 
 <h1 id="condition_occurrence">CONDITION_OCCURRENCE</h1>
 <h2 id="sgd_sys_diagnosticos_doente_to_condition_occurrence"><code>sgd_sys_diagnosticos_doente_to_condition_occurrence</code></h2>
-<p><strong>Reads:</strong> <code>sgd.sys_diagnosticos_doente</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Reads:</strong> <code>sgd.sys_diagnosticos_doente</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.person</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1179,7 +1179,7 @@
 </tr>
 <tr>
 <td><code>person_id</code></td>
-<td><code>sgd.ide_hospitalar.num_ident_regional</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1194,12 +1194,7 @@
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>sgd.sys_diagnosticos_doente.num_episodio</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>visit_occurrence_id</code></td>
-<td><code>sgd.sys_diagnosticos_doente.cod_modulo</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1224,8 +1219,8 @@
 </tr>
 <tr>
 <td><code>condition_source_concept_id</code></td>
-<td></td>
-<td>0</td>
+<td><code>concept.concept_id</code></td>
+<td>coalesce(concept_1.concept_id, 0)</td>
 </tr>
 <tr>
 <td><code>condition_status_source_value</code></td>
@@ -1259,6 +1254,11 @@
 <tr>
 <td><code>condition_occurrence_id</code></td>
 <td><code>sinus.cli_problemas.num_problema</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>condition_occurrence_id</code></td>
+<td><code>sinus.cli_problemas.num_sequencial</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1328,13 +1328,13 @@
 </tr>
 <tr>
 <td><code>condition_source_concept_id</code></td>
-<td></td>
-<td>0</td>
+<td><code>concept.concept_id</code></td>
+<td>coalesce(concept_1.concept_id, 0)</td>
 </tr>
 </tbody>
 </table>
 <h2 id="sinus_cli_prog_consultas_to_condition_occurrence"><code>sinus_cli_prog_consultas_to_condition_occurrence</code></h2>
-<p><strong>Reads:</strong> <code>sinus.cli_prog_consultas</code>, <code>sinus.car_cartao_ut</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Reads:</strong> <code>sinus.cli_prog_consultas</code>, <code>sinus.car_cartao_ut</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1352,7 +1352,7 @@
 </tr>
 <tr>
 <td><code>person_id</code></td>
-<td><code>sinus.car_cartao_ut.nir</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1372,7 +1372,7 @@
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>sinus.cli_prog_consultas.episodio</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1397,8 +1397,8 @@
 </tr>
 <tr>
 <td><code>condition_source_concept_id</code></td>
-<td></td>
-<td>0</td>
+<td><code>concept.concept_id</code></td>
+<td>coalesce(concept_1.concept_id, 0)</td>
 </tr>
 </tbody>
 </table>
@@ -1406,6 +1406,7 @@
 <ul>
 <li><code>del_conditions_with_no_person</code> — Delete ConditionOccurrence rows that reference a non-existent person.</li>
 <li><code>del_conditions_with_future_date</code> — Delete ConditionOccurrence rows whose start or end date is in the future.</li>
+<li><code>del_conditions_before_birth</code> — Delete ConditionOccurrence rows starting before the person's birth.</li>
 </ul>
 
 

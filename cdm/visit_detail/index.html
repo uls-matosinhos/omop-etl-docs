@@ -552,6 +552,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#cleaning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cleaning
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1076,6 +1087,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#cleaning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cleaning
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1095,7 +1117,7 @@
 
 <h1 id="visit_detail">VISIT_DETAIL</h1>
 <h2 id="sgd_int_transferencias_to_visit_detail"><code>sgd_int_transferencias_to_visit_detail</code></h2>
-<p><strong>Reads:</strong> <code>sgd.int_admissoes</code>, <code>sgd.int_altas_hospital</code>, <code>sgd.ide_hospitalar</code>, <code>sgd.int_transferencias</code></p>
+<p><strong>Reads:</strong> <code>sgd.int_admissoes</code>, <code>sgd.int_altas_hospital</code>, <code>sgd.ide_hospitalar</code>, <code>sgd.int_transferencias</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p>Maps data from SGD IntTransferencias to the OMOP VISIT_DETAIL table.</p>
 <p>Each transfer record (IntTransferencias) within an inpatient episode produces one visit detail row, capturing the ward/specialty segment of the stay. The parent VISIT_OCCURRENCE_ID is derived from the episode (int_episodio) and links back to the record produced by sgd_int_altas_hospital_to_visit_occurrence.</p>
 <p><strong>Column mapping</strong></p>
@@ -1115,7 +1137,7 @@
 </tr>
 <tr>
 <td><code>person_id</code></td>
-<td><code>sgd.ide_hospitalar.num_ident_regional</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1140,7 +1162,7 @@
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>sgd.int_admissoes.int_episodio</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1175,8 +1197,8 @@
 </tr>
 <tr>
 <td><code>visit_detail_source_concept_id</code></td>
-<td></td>
-<td>0</td>
+<td><code>concept.concept_id</code></td>
+<td>coalesce(concept_1.concept_id, 0)</td>
 </tr>
 <tr>
 <td><code>admitted_from_source_value</code></td>
@@ -1210,6 +1232,12 @@
 </tr>
 </tbody>
 </table>
+<h2 id="cleaning">Cleaning</h2>
+<ul>
+<li><code>del_visit_details_with_no_person</code> — Delete VisitDetail rows that reference a non-existent person.</li>
+<li><code>del_visit_details_with_no_visit</code> — Delete VisitDetail rows whose parent VISIT_OCCURRENCE is missing.</li>
+<li><code>del_visit_details_before_birth</code> — Delete VisitDetail rows starting before the person's birth.</li>
+</ul>
 
 
 

@@ -1405,7 +1405,7 @@
 
 <h1 id="drug_exposure">DRUG_EXPOSURE</h1>
 <h2 id="sgd_med_items_receita_to_drug_exposure"><code>sgd_med_items_receita_to_drug_exposure</code></h2>
-<p><strong>Reads:</strong> <code>sgd.med_receitas</code>, <code>sgd.med_items_receita</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>aux.medicamento</code></p>
+<p><strong>Reads:</strong> <code>sgd.med_receitas</code>, <code>sgd.med_items_receita</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>aux.medicamento</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1433,7 +1433,7 @@
 </tr>
 <tr>
 <td><code>person_id</code></td>
-<td><code>sgd.ide_hospitalar.num_ident_regional</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1478,12 +1478,7 @@
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>sgd.med_receitas.num_episodio</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>visit_occurrence_id</code></td>
-<td><code>sgd.med_receitas.cod_modulo</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1518,8 +1513,8 @@
 </tr>
 <tr>
 <td><code>drug_source_concept_id</code></td>
-<td></td>
-<td>0</td>
+<td><code>concept.concept_id</code></td>
+<td>coalesce(concept_1.concept_id, 0)</td>
 </tr>
 <tr>
 <td><code>route_source_value</code></td>
@@ -1539,7 +1534,7 @@
 </tbody>
 </table>
 <h2 id="sinus_med_items_receita_to_drug_exposure"><code>sinus_med_items_receita_to_drug_exposure</code></h2>
-<p><strong>Reads:</strong> <code>sinus.med_receitas</code>, <code>sinus.med_items_receita</code>, <code>sinus.car_cartao_ut</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>aux.medicamento</code></p>
+<p><strong>Reads:</strong> <code>sinus.med_receitas</code>, <code>sinus.med_items_receita</code>, <code>sinus.car_cartao_ut</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>aux.medicamento</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1562,7 +1557,7 @@
 </tr>
 <tr>
 <td><code>person_id</code></td>
-<td><code>sinus.car_cartao_ut.nir</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1607,7 +1602,7 @@
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>sinus.med_receitas.num_episodio</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1642,8 +1637,8 @@
 </tr>
 <tr>
 <td><code>drug_source_concept_id</code></td>
-<td></td>
-<td>0</td>
+<td><code>concept.concept_id</code></td>
+<td>coalesce(concept_1.concept_id, 0)</td>
 </tr>
 <tr>
 <td><code>route_source_value</code></td>
@@ -1700,12 +1695,12 @@ this fallback was added.</p>
 <tbody>
 <tr>
 <td><code>drug_exposure_id</code></td>
-<td><code>sgicm.ph_med_pres.prescricao</code></td>
+<td><code>sgicm.ph_med_pres.linha</code></td>
 <td></td>
 </tr>
 <tr>
 <td><code>drug_exposure_id</code></td>
-<td><code>sgicm.ph_med_pres.dt_inicio</code></td>
+<td><code>sgicm.ph_med_pres.prescricao</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1839,8 +1834,8 @@ all of that gap, with this chnm_id fan-out as a probable contributor.</p>
 <tbody>
 <tr>
 <td style="text-align: left;">drug_exposure_id</td>
-<td style="text-align: left;">sgicm.ph_med_pres.prescricao, row_number()</td>
-<td style="text-align: left;">Synthetic key: KS + id_modulo + prescricao x 100 + line</td>
+<td style="text-align: left;">sgicm.ph_med_pres.prescricao, sgicm.ph_med_pres.linha</td>
+<td style="text-align: left;">Synthetic key: KS + id_modulo + prescricao x 100 + linha. The slot WIDTH of 100 is unjustified by the declared types and is blocked on site maxima -- see the keyspace note at the id expression (sclinico-to-omop#145).</td>
 </tr>
 <tr>
 <td style="text-align: left;">person_id</td>
@@ -1870,7 +1865,7 @@ all of that gap, with this chnm_id fan-out as a probable contributor.</p>
 <tr>
 <td style="text-align: left;">drug_type_concept_id</td>
 <td style="text-align: left;">32838</td>
-<td style="text-align: left;">EHR administration record</td>
+<td style="text-align: left;">EHR prescription</td>
 </tr>
 <tr>
 <td style="text-align: left;">drug_source_value</td>
@@ -1890,7 +1885,7 @@ all of that gap, with this chnm_id fan-out as a probable contributor.</p>
 </tbody>
 </table>
 <h3 id="id-generation-synthetic-keys">ID Generation (Synthetic Keys)</h3>
-<p>drug_exposure_id = KS.ORGANIZATION + KS.DRUG_EXPOSURE.SGICM_PH_PRESCRICOES_AMB + id_modulo + prescricao x 100 + row_number()</p>
+<p>drug_exposure_id = KS.ORGANIZATION + KS.DRUG_EXPOSURE.SGICM_PH_PRESCRICOES_AMB + id_modulo + prescricao x 100 + ph_med_pres.linha</p>
 <p>visit_occurrence_id = KS.ORGANIZATION + id_modulo + episodio (cast to Integer)</p>
 <p>id_modulo is derived from sgicm.ph_prescricoes_amb.t_episodio via COD_MODULO.KS_MAP. Matched
 against both COD_MODULO's short codes (CON/HDI/INT/URG/BLO/RAD, the dominant production
@@ -1920,12 +1915,12 @@ and is mapped onto COD_MODULO.CON (Consultas) rather than minting a new keyspace
 <tbody>
 <tr>
 <td><code>drug_exposure_id</code></td>
-<td><code>sgicm.ph_med_pres.prescricao</code></td>
+<td><code>sgicm.ph_med_pres.linha</code></td>
 <td></td>
 </tr>
 <tr>
 <td><code>drug_exposure_id</code></td>
-<td><code>sgicm.ph_med_pres.dt_inicio</code></td>
+<td><code>sgicm.ph_med_pres.prescricao</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1965,12 +1960,7 @@ and is mapped onto COD_MODULO.CON (Consultas) rather than minting a new keyspace
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>amb_candidates.episodio</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>visit_occurrence_id</code></td>
-<td><code>amb_candidates.t_episodio</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -2081,8 +2071,8 @@ every drug, not just the ATC-less ones.</p>
 </tr>
 <tr>
 <td style="text-align: left;">drug_type_concept_id</td>
-<td style="text-align: left;">32838</td>
-<td style="text-align: left;">EHR administration record</td>
+<td style="text-align: left;">32825</td>
+<td style="text-align: left;">EHR dispensing record</td>
 </tr>
 <tr>
 <td style="text-align: left;">quantity</td>
@@ -2262,6 +2252,7 @@ within a session a unique offset (supports up to 99 drugs per session).</p>
 <ul>
 <li><code>del_drugs_with_no_person</code> — Delete DrugExposure rows that reference a non-existent person.</li>
 <li><code>del_drugs_with_future_date</code> — Delete DrugExposure rows whose start or end date is in the future.</li>
+<li><code>del_drugs_before_birth</code> — Delete DrugExposure rows starting before the person's birth.</li>
 </ul>
 
 

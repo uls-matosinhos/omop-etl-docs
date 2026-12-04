@@ -1481,7 +1481,7 @@
 
 <h1 id="measurement">MEASUREMENT</h1>
 <h2 id="sinus_cli_items_resultado_to_measurement"><code>sinus_cli_items_resultado_to_measurement</code></h2>
-<p><strong>Reads:</strong> <code>sinus.cli_items_resultado</code>, <code>sinus.mcdt_res_detalhe</code>, <code>sinus.car_cartao_ut</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Reads:</strong> <code>sinus.cli_items_resultado</code>, <code>sinus.mcdt_res_detalhe</code>, <code>sinus.car_cartao_ut</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1499,7 +1499,7 @@
 </tr>
 <tr>
 <td><code>person_id</code></td>
-<td><code>sinus.car_cartao_ut.nir</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1524,8 +1524,8 @@
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
-<td>constant / default</td>
 </tr>
 <tr>
 <td><code>measurement_datetime</code></td>
@@ -1554,8 +1554,8 @@
 </tr>
 <tr>
 <td><code>measurement_source_concept_id</code></td>
-<td></td>
-<td>0</td>
+<td><code>concept.concept_id</code></td>
+<td>coalesce(concept_1.concept_id, 0)</td>
 </tr>
 <tr>
 <td><code>unit_source_value</code></td>
@@ -1579,8 +1579,8 @@
 </tr>
 <tr>
 <td><code>unit_source_concept_id</code></td>
-<td></td>
-<td>0</td>
+<td><code>concept.concept_id</code></td>
+<td>coalesce(concept_1.concept_id, 0)</td>
 </tr>
 <tr>
 <td><code>value_source_value</code></td>
@@ -1600,7 +1600,7 @@
 </tbody>
 </table>
 <h2 id="sinus_cli_prog_registo_to_measurement"><code>sinus_cli_prog_registo_to_measurement</code></h2>
-<p><strong>Reads:</strong> <code>sinus.cli_prog_registo</code>, <code>sinus.car_cartao_ut</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Reads:</strong> <code>sinus.cli_prog_registo</code>, <code>sinus.car_cartao_ut</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1618,7 +1618,7 @@
 </tr>
 <tr>
 <td><code>person_id</code></td>
-<td><code>sinus.car_cartao_ut.nir</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1643,7 +1643,7 @@
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>sinus.cli_prog_registo.episodio</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1668,8 +1668,8 @@
 </tr>
 <tr>
 <td><code>measurement_source_concept_id</code></td>
-<td></td>
-<td>0</td>
+<td><code>concept.concept_id</code></td>
+<td>coalesce(concept_1.concept_id, 0)</td>
 </tr>
 <tr>
 <td><code>unit_source_value</code></td>
@@ -1688,8 +1688,8 @@
 </tr>
 <tr>
 <td><code>unit_source_concept_id</code></td>
-<td></td>
-<td>0</td>
+<td><code>concept.concept_id</code></td>
+<td>coalesce(concept_1.concept_id, 0)</td>
 </tr>
 <tr>
 <td><code>value_source_value</code></td>
@@ -1709,7 +1709,7 @@
 </tbody>
 </table>
 <h2 id="sgd_sys_diagnosticos_doente_metastasis_to_measurement"><code>sgd_sys_diagnosticos_doente_metastasis_to_measurement</code></h2>
-<p><strong>Reads:</strong> <code>sgd.sys_diagnosticos_doente</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p><strong>Reads:</strong> <code>sgd.sys_diagnosticos_doente</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.visit_occurrence</code>, <code>omop_cdm_ohdsi.person</code></p>
 <p>Metastasis as a MEASUREMENT (OHDSI OnRamp / Oncology 'Cancer Modifier').</p>
 <p>Same source as sgd_sys_diagnosticos_doente_to_condition_occurrence. ICD-10
 secondary malignant neoplasms (com.metastasis.METASTASIS_MEASUREMENT_PREFIXES,
@@ -1738,8 +1738,9 @@ unmapped.</p>
                           Needed because the condition job drops C78/C79 rows
                           whatever their date: skipping the undated ones here
                           would lose them from every table. No dta_registo AND
-                          no loaded visit =&gt; no date =&gt; row skipped (the only
-                          remaining loss). RUN ORDER: after the visit jobs.
+                          no loaded visit =&gt; no date =&gt; row skipped, as is a
+                          date outside [REF_START_DATE, now()] (DARWIN r22).
+                          RUN ORDER: after the visit jobs.
   value_as_concept_id     9191 'Positive', always.
   type concept            32817 'EHR' (verified). The repo default 32838 is
                           'EHR prescription', wrong for a diagnosis, so not reused.
@@ -1782,8 +1783,8 @@ also REQUIRED after STC changes: measurement_concept_id is fixed at load time.</
 </tr>
 <tr>
 <td><code>person_id</code></td>
+<td><code>person.person_id</code></td>
 <td></td>
-<td>constant / default</td>
 </tr>
 <tr>
 <td><code>measurement_date</code></td>
@@ -1802,13 +1803,8 @@ also REQUIRED after STC changes: measurement_concept_id is fixed at load time.</
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>sgd.sys_diagnosticos_doente.num_episodio</code></td>
 <td></td>
-</tr>
-<tr>
-<td><code>visit_occurrence_id</code></td>
-<td><code>sgd.sys_diagnosticos_doente.cod_modulo</code></td>
-<td></td>
+<td>constant / default</td>
 </tr>
 <tr>
 <td><code>measurement_source_value</code></td>
@@ -1869,6 +1865,52 @@ also REQUIRED after STC changes: measurement_concept_id is fixed at load time.</
 </table>
 <h2 id="clinidata_dt_resultado_to_measurement"><code>clinidata_dt_resultado_to_measurement</code></h2>
 <p><strong>Reads:</strong> <code>clinidata_sbe.dtresultado</code>, <code>clinidata_sbe.dtanalextra</code>, <code>clinidata_sbe.dtanalise</code>, <code>clinidata_sbe.dtdoente</code>, <code>clinidata_sbe.dtcartao</code>, <code>clinidata_sbe.tbarubver</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.person</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
+<p>One Measurement per <code>clinidata.dtresultado</code> row - one analyte result.</p>
+<p>GRAIN. The spine is <code>t</code> (dtresultado), one row per result line. Everything
+upstream of it is walked purely to reach the person and the visit:
+<code>e</code> (dtanalextra, one row per analysis-line <code>navn</code>) carries the realisation
+date and is also the SOURCE OF measurement_id (<code>ks + e.navn</code>); <code>a</code>
+(dtanalise, one row per <code>na</code>) and <code>d</code> (dtdoente, one row per <code>nid</code>) carry the
+episode; <code>c</code> (dtcartao) and <code>h</code> (sgd.ide_hospitalar) resolve the patient to a
+<code>person_id</code>. <code>r</code> (tbarubver) contributes exactly ONE column, <code>unidt</code>, the
+unit of the rubric.</p>
+<p>Because measurement_id is derived from <code>e.navn</code> alone, ANY join below that is
+not one-to-one against the spine duplicates measurement_id - it does not just
+add rows, it breaks MEASUREMENT's primary key.</p>
+<p>TBARUBVER IS NOT KEYED BY <code>num</code> (#36). <code>tbarubver</code> is one row per rubric
+VERSION: <code>num</code> is indexed but NOT unique, and <code>(num, versao)</code> is the real
+grain. Joining <code>t.vrubrica == r.num</code> therefore multiplied every result by the
+number of versions its rubric has. Measured at ULS Matosinhos in the DARWIN
+EU DQD run of 2026-11-04: MEASUREMENT.MEASUREMENT_ID failed <code>isPrimaryKey</code>
+with 177,121,892 violating rows, 66.6% of all 266,072,014 measurement rows.
+The fan-out bought nothing - it multiplied rows to pick up one unit column.</p>
+<p><code>r_unit</code> below collapses tbarubver to one row per <code>num</code> BEFORE the join, so
+the join cannot fan out by construction: rows are ranked within each <code>num</code> by
+descending <code>versao</code> and the join keeps <code>rn == 1</code>. The <code>unidt</code> tie-break only
+bites if the source ever carries two rows for one <code>(num, versao)</code>, which the
+grain says it must not; it is there so the pick is deterministic even then.</p>
+<p>WHY LATEST-VERSION AND NOT A <code>having count(distinct ...) == 1</code> GUARD. The
+sibling sinus job uses that guard for its STC lookups, where it is right:
+those are OUTER joins, so "conflicting targets resolve to nothing" costs a
+NULL concept_id and nothing else. This join is INNER and sits on the spine -
+resolving to nothing would DROP the measurement entirely. Any rubric whose
+unit ever changed between versions would lose every one of its results, and
+a unit change across versions is precisely what re-versioning a rubric is
+for; how many rubrics that affects has NOT been measured. Trading a duplicate
+row for a deleted clinical result is not a trade worth making unmeasured.
+Latest-version always yields a row and always yields the same row for the
+same input.</p>
+<p>KNOWN LIMITATION. The correct unit for a result is the unit of the version
+IN FORCE WHEN THE RESULT WAS PRODUCED. Neither rule gives that: dtresultado
+carries <code>vrubrica</code> (the rubric <code>num</code>) but no version reference, and
+tbarubver's <code>datacriacao</code> dates the VERSION ROW, not the validity window, so
+there is no key on which to join a result to its contemporaneous version.
+Latest-version is therefore an approximation, and it is WRONG for any
+historical result whose rubric has since been re-versioned with a different
+unit. How many results that is has NOT been measured. It is chosen because it
+is deterministic and loses no rows, not because it is right; fixing it
+properly needs a version reference on the result (or a validity interval on
+tbarubver) that the source does not expose today.</p>
 <p><strong>Column mapping</strong></p>
 <table>
 <thead>
@@ -1881,7 +1923,12 @@ also REQUIRED after STC changes: measurement_concept_id is fixed at load time.</
 <tbody>
 <tr>
 <td><code>measurement_id</code></td>
-<td><code>clinidata_sbe.dtanalextra.navn</code></td>
+<td><code>clinidata_sbe.dtresultado.vrubrica</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>measurement_id</code></td>
+<td><code>clinidata_sbe.dtresultado.navn</code></td>
 <td></td>
 </tr>
 <tr>
@@ -1895,6 +1942,11 @@ also REQUIRED after STC changes: measurement_concept_id is fixed at load time.</
 <td></td>
 </tr>
 <tr>
+<td><code>measurement_type_concept_id</code></td>
+<td></td>
+<td>constant / default</td>
+</tr>
+<tr>
 <td><code>operator_concept_id</code></td>
 <td></td>
 <td>constant / default</td>
@@ -1906,23 +1958,13 @@ also REQUIRED after STC changes: measurement_concept_id is fixed at load time.</
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>clinidata_sbe.dtdoente.numepisodio</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>visit_occurrence_id</code></td>
-<td><code>clinidata_sbe.dtdoente.modulo</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
 <td><code>measurement_datetime</code></td>
 <td><code>clinidata_sbe.dtanalextra.datarealizacao</code></td>
 <td></td>
-</tr>
-<tr>
-<td><code>measurement_type_concept_id</code></td>
-<td></td>
-<td>0</td>
 </tr>
 <tr>
 <td><code>measurement_source_value</code></td>
@@ -1946,8 +1988,8 @@ also REQUIRED after STC changes: measurement_concept_id is fixed at load time.</
 </tr>
 <tr>
 <td><code>unit_source_value</code></td>
-<td><code>clinidata_sbe.tbarubver.unidt</code></td>
 <td></td>
+<td>constant / default</td>
 </tr>
 <tr>
 <td><code>unit_concept_id</code></td>
@@ -1982,7 +2024,7 @@ also REQUIRED after STC changes: measurement_concept_id is fixed at load time.</
 </tbody>
 </table>
 <h2 id="clinidata_new_dtw_test_result_to_measurement"><code>clinidata_new_dtw_test_result_to_measurement</code></h2>
-<p><strong>Reads:</strong> <code>clinidata.dtw_test_result</code>, <code>clinidata.dtw_exam_result</code>, <code>clinidata.dtw_episode_exam</code>, <code>clinidata.dtw_episode</code>, <code>clinidata.dtw_patient_institution</code>, <code>clinidata.dtv_ext_patient_episode</code>, <code>clinidata.tbw_ext_patient_episode_type</code>, <code>clinidata.tbw_ex_version_comp</code>, <code>clinidata.tbw_ex_unit</code>, <code>clinidata.dtw_test_result_micro</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.person</code></p>
+<p><strong>Reads:</strong> <code>clinidata.dtw_test_result</code>, <code>clinidata.dtw_exam_result</code>, <code>clinidata.dtw_episode_exam</code>, <code>clinidata.dtw_episode</code>, <code>clinidata.dtw_patient_institution</code>, <code>clinidata.dtv_ext_patient_episode</code>, <code>clinidata.tbw_ext_patient_episode_type</code>, <code>clinidata.tbw_ex_version_comp</code>, <code>clinidata.tbw_ex_unit</code>, <code>clinidata.dtw_test_result_micro</code>, <code>sgd.ide_hospitalar</code>, <code>omop_cdm_ohdsi.person</code>, <code>omop_cdm_ohdsi.visit_occurrence</code></p>
 <p>Map native MaxData lab results (<code>dtw_test_result</code> and its join graph) to
 OMOP MEASUREMENT, for sites that carry no <code>clinidatares</code>/<code>clinidatares_2</code>
 convenience view over that schema.</p>
@@ -2037,8 +2079,8 @@ that have no equivalent bridge columns.</p>
 </tr>
 <tr>
 <td style="text-align: left;">visit_occurrence_id</td>
-<td style="text-align: left;">modulo + numepisodio</td>
-<td style="text-align: left;">standard SClinico visit formula</td>
+<td style="text-align: left;">cdm.visit_occurrence.visit_occurrence_id</td>
+<td style="text-align: left;">key minted as modulo + numepisodio, then RESOLVED against VISIT_OCCURRENCE; NULL where no such visit exists, see (j)</td>
 </tr>
 <tr>
 <td style="text-align: left;">measurement_date</td>
@@ -2088,11 +2130,73 @@ excluded by the <code>normal_value</code> filter below, exactly as the old view'
   -&gt; dtw_test_result_micro (micro), OUTER, anti-joined  micro.test_result_id = tr.id
   -&gt; IdeHospitalar (h), DEDUPED first (see (g))  safe_bigint(pi.ext_patient_code) = h_dedup.num_processo
   -&gt; cdm.Person (p)                  p.person_id = h_dedup.num_ident_regional
+  -&gt; cdm.VisitOccurrence (v), OUTER  KS.ORGANIZATION + build_mapping(pet.code, COD_MODULO.KS_MAP) + safe_bigint(dep.ext_patient_episode_code) = v.visit_occurrence_id
 </code></pre>
 <p>Every join above is INNER except <code>unit</code> (<code>traditional_unity_id</code> is
-nullable - a rubric with no configured unit still keeps its result) and
-<code>micro</code> (existence-only anti-join, see below). All INNER joins therefore
-drop a source row with no match.</p>
+nullable - a rubric with no configured unit still keeps its result),
+<code>micro</code> (existence-only anti-join, see below) and <code>v</code> (see (j) - the
+measurement is kept and its visit FK goes NULL when no visit matches). All
+INNER joins therefore drop a source row with no match.</p>
+<p>(j) VISIT_OCCURRENCE IS NOT POPULATED BY THIS REPO. The visit rows come from
+the sclinico ETL's pipeline. Two consequences a DBA must weigh:</p>
+<ul>
+<li>RUN ORDER. This pipeline should run AFTER the sclinico visit jobs, but
+  for THIS job running early is SELF-CORRECTING, not permanent. It is
+  declared with a bare <code>@omop_job</code> - no <code>iterator</code>, no <code>checkpoint</code> -
+  so it is a FULL RELOAD: lypto's executor deletes every row carrying this
+  job's <code>x_job</code> (<code>DELETE ... WHERE x_job = &lt;job name&gt;</code>, NOT scoped to
+  the previous run) and re-inserts from scratch, re-evaluating the <code>v</code>
+  outer join each time. A visit that arrives late is therefore picked up on
+  the first run of this job that FOLLOWS the sclinico visit load. lypto's
+  job DAG orders jobs within one PIPELINE, across packages - it would order
+  these too if both job lists were included in one, as
+  sclinico-to-omop-to-falcon's <code>pipelines.yaml</code> does for three packages.
+  This repo's <code>etc/pipelines.yaml</code> includes only this package's
+  <code>etc/jobs.yaml</code>, so the sclinico visit jobs are not in its DAG at all.
+  The ordering is therefore operational, not guaranteed - a configuration
+  fact, not a limit of lypto. Given it, no backfill and no intervention are
+  needed.</li>
+</ul>
+<p>(Verified in lypto <code>executor/executor.py</code>, the branch guarded by
+  <code>if (not job.iterator or not effective_incremental) and
+  Table.COLUMN_JOB in dst_table.c</code>, against the lypto resolved into this
+  repo's venv. <code>Table.COLUMN_JOB</code> is <code>x_job</code>, which
+  <code>omop_schemas.cdm.Measurement</code> carries, so the branch is live here. Not
+  checked against a running CDM.)</p>
+<p>DO NOT GENERALISE THIS TO THE REST OF THE FLEET. An INCREMENTAL job
+  self-heals only inside its <code>overwrite_lag</code> window, and NOT AT ALL
+  without one: the executor's delete is <code>ck_col &gt; last_checkpoint</code>, so a
+  row already at or below the checkpoint is never rewritten and its NULL is
+  permanent until a <code>--no-incremental</code> reload. Of the 16 jobs in
+  sclinico-to-omop-to-falcon#8, which applied this same FK resolution
+  there, 14 are incremental with no lag, and 13 of those null the column
+  rather than dropping the row, so all 13 are exposed - see
+  mtg-research/sclinico-to-omop-to-falcon#9. Adding an
+  <code>iterator</code>/<code>checkpoint</code> to THIS job would put it in that class too;
+  do not, without an <code>overwrite_lag</code> or a backfill plan for the visit FK.</p>
+<p>The ordering precondition itself predates this change and is harsher on
+  another axis: the job INNER joins <code>cdm.Person</code> from the same
+  externally-loaded spine, where running early does not null a column, it
+  DROPS THE ROW - which the full reload also repairs on the next run.</p>
+<ul>
+<li>DBA MUST CONFIRM: does <code>tbw_ext_patient_episode_type.code</code> actually
+  carry SClinico MODULE codes? <code>COD_MODULO.KS_MAP</code> defines a <code>LAB</code> slot
+  (60000000000), but NO job in the fleet emits a VISIT_OCCURRENCE row in the
+  LAB band - the visit jobs mint only URG, CON, INT, HDI, RAD, BLO and SAM.
+  So if lab episodes carry <code>code = 'LAB'</code> (or any value absent from
+  KS_MAP, which <code>build_mapping</code> turns into NULL), EVERY row from this job
+  gets a NULL visit FK. THAT SPECIFIC OUTCOME is not caused by the
+  resolution added here - before it, those same rows carried a key pointing
+  at a visit that never existed, which the DQD flagged as isForeignKey. The
+  outer join can only ever write a SUBSET of what the minted key wrote,
+  intersected with the visit PKs that actually exist, so it cannot remove a
+  reference that resolved: a key pointing at no row was never a usable link.
+  Resolution turns a false reference into an honest absence; it does NOT
+  create the linkage, and the linkage gap is a separate open item -
+  mtg-research/sclinico-to-omop#181, which proposes a standalone LAB
+  episode visit job. Measure the match rate before reading a NULL column
+  as a regression.</li>
+</ul>
 <p>No hop through <code>tbw_ex_test</code>/<code>tbw_ex_exam</code> for the join graph itself:
 <code>tbw_ex_exam</code> still has no model in <code>clinidata_new_schemas</code>, and even
 though <code>tbw_ex_test</code> now does (used by the CONCEPT job below), this job
@@ -2275,12 +2379,7 @@ already carried by <code>value_as_number</code>.</p>
 </tr>
 <tr>
 <td><code>visit_occurrence_id</code></td>
-<td><code>clinidata.dtv_ext_patient_episode.ext_patient_episode_code</code></td>
-<td></td>
-</tr>
-<tr>
-<td><code>visit_occurrence_id</code></td>
-<td><code>clinidata.tbw_ext_patient_episode_type.code</code></td>
+<td><code>visit_occurrence.visit_occurrence_id</code></td>
 <td></td>
 </tr>
 <tr>
@@ -2464,6 +2563,7 @@ literals only (see the test notes), not over real notes.</p>
 <ul>
 <li><code>del_measurements_with_no_person</code> — Delete Measurement rows that reference a non-existent person.</li>
 <li><code>del_measurements_with_future_date</code> — Delete Measurement rows whose measurement date is in the future.</li>
+<li><code>del_measurements_before_birth</code> — Delete Measurement rows dated before the person's birth.</li>
 </ul>
 
 
